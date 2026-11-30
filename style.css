@@ -141,14 +141,12 @@ img { display: block; max-width: 100%; }
 }
 
 /* 누를 수 있거나 둘러볼 카드: 살짝 뜨고 테두리가 밝아진다 */
-.work,
 .lab,
 .evidence-card,
 .doc-card,
 .scope-card {
   transition: transform 360ms var(--ease), border-color 260ms ease, box-shadow 360ms var(--ease);
 }
-.work:hover,
 .lab:hover,
 .evidence-card:hover,
 .doc-card:hover,
@@ -517,50 +515,7 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .method a { color: var(--cyan); }
 
 /* ───────── 03 대표작 (프로젝트 카드) ───────── */
-.work-grid { display: grid; gap: 22px; }
-.work {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
-  overflow: hidden;
-}
-.work + .work { grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1fr); }
-.work-text { padding: clamp(24px, 4vw, 44px); }
-.work-visual {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 300px;
-  padding: 30px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 78% 22%, rgba(140, 199, 184, 0.45), transparent 42%),
-    radial-gradient(circle at 18% 90%, rgba(59, 130, 246, 0.5), transparent 50%),
-    linear-gradient(160deg, #06213a 0%, #062a3f 45%, #052230 100%);
-}
-.work-visual::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(transparent, transparent);
-}
-.work:first-child .work-visual { order: 2; border-left: 1px solid var(--border); }
-.work + .work .work-visual { border-right: 1px solid var(--border); }
-.work:nth-child(3) { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); }
-.work:nth-child(3) .work-visual { order: 2; border-right: 0; border-left: 1px solid var(--border); }
-.work-visual .display {
-  position: relative;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  color: #e6f9ff;
-}
-.work-visual em {
-  position: relative;
-  color: rgba(224, 247, 255, 0.85);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-style: normal;
-  letter-spacing: 0.02em;
-}
+.work-grid { display: grid; gap: 28px; }
 .work .tag {
   margin: 0 0 10px;
   color: var(--cyan);
@@ -1006,10 +961,7 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   .profile-split { grid-template-columns: 1fr; }
   .profile-photo { max-width: 420px; }
   .docs-grid { grid-template-columns: 1fr; }
-  .work,
-  .work + .work,
   .lab-feature { grid-template-columns: 1fr; }
-  .work-visual { order: -1 !important; min-height: 200px; border: 0 !important; border-bottom: 1px solid var(--border) !important; }
   .lab-feature .lab-figure { border-right: 0; border-bottom: 1px solid var(--border); }
   .private-lock-card { grid-template-columns: auto 1fr; }
   .private-actions { grid-column: 1 / -1; justify-items: start; }
@@ -1130,3 +1082,50 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .work-table td:first-child { color: var(--text); }
 @media (max-width: 640px) { .work-table { display: block; overflow-x: auto; } .work-table th, .work-table td { white-space: nowrap; } }
 .work-shots img[src*="ab-topology"] { object-fit: contain; background: #0b1220; }
+
+/* ───────── 대표작 카드 재디자인 ─────────
+   장식용 그라데이션 칸을 없애고, 카드 맨 위에 종류 표지 → 제목 → 결과 숫자 → 근거 화면 순으로 둔다.
+   프로젝트마다 표지 색만 달라 한눈에 구분되고, 문단은 읽기 좋은 폭으로 제한한다. */
+.work { --accent: var(--cyan); display: block; overflow: hidden; transition: border-color 260ms ease; }
+.work:nth-child(1) { --accent: #7db4f0; }
+.work:nth-child(2) { --accent: #fb9fae; }
+.work:nth-child(3) { --accent: #8cc7b8; }
+.work:nth-child(4) { --accent: #f2c879; }
+.work:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.work-visual {
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding: 14px clamp(22px, 4vw, 44px);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.work-visual .display { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
+.work-visual em { font-size: 0.8rem; font-style: normal; color: var(--muted); }
+.work-text { padding: clamp(22px, 4vw, 44px); }
+.work .tag { color: var(--muted); font-size: 0.8rem; }
+.work h3 { max-width: 28em; margin-bottom: 22px; font-size: clamp(1.45rem, 2.6vw, 2rem); text-wrap: balance; }
+.work-stats { gap: 0; margin-bottom: 24px; padding: 0; border: 0; border-top: 2px solid var(--accent); }
+.work-stats li { padding: 16px clamp(10px, 2vw, 24px) 16px 0; }
+.work-stats li + li { padding-left: clamp(10px, 2vw, 24px); border-left: 1px solid var(--border); }
+.work-stats b { color: var(--text); font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.1; margin-bottom: 6px; }
+.work-stats span { font-size: 0.84rem; line-height: 1.45; max-width: 22em; }
+.work-meta dd span { color: var(--text); border-color: var(--border); background: rgba(255, 255, 255, 0.03); }
+.overview-label { color: var(--accent); }
+.work-text > p:not(.tag):not(.links):not(.work-source):not(.overview-label) { max-width: 76ch; }
+.work-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 20px; }
+.work-shots img { height: clamp(150px, 17vw, 230px); }
+.work-shots a { border-color: var(--border-strong); }
+.work-shots figcaption { font-size: 0.8rem; color: var(--muted); }
+.work-fold > summary { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.work-trouble li::before { color: var(--accent); }
+.work-table { max-width: 860px; }
+.work-text > .links { margin-top: 4px; }
+@media (max-width: 640px) {
+  .work-stats { grid-template-columns: 1fr; }
+  .work-stats li, .work-stats li + li { padding: 12px 0; border-left: 0; }
+  .work-stats li + li { border-top: 1px solid var(--border); }
+  .work-meta div { grid-template-columns: 1fr; gap: 6px; }
+  .work-shots { grid-template-columns: 1fr; }
+  .work-shots img { height: 190px; }
+}
+.work h3, .work-text p, .work-stats span, .work-shots figcaption { word-break: keep-all; overflow-wrap: break-word; }
