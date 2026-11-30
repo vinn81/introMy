@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="김가빈 — 네트워크·시스템 보안 엔지니어 지망생. 보안 실습 결과보고서, 팀 모의해킹 랩, 제로 트러스트 보안 Agent, SKT ALEPH 수료, 지원 서류" />
+  <meta name="description" content="김가빈 — 네트워크·시스템 보안 엔지니어 지망생. 보안 실습 결과보고서, 팀 모의해킹 랩, 제로 트러스트 보안 Agent, 자동 차단 실습, SKT ALEPH 수료, 지원 서류" />
   <meta name="theme-color" content="#05070d" />
   <title>김가빈 | 네트워크·시스템 보안 포트폴리오</title>
 
@@ -108,7 +108,7 @@
 
           <div class="section-copy">
             <h2>대표작</h2>
-            <p>지원 직무와 가장 가까운 세 작업입니다. 혼자 구축한 보안 실습 결과보고서, 팀 모의해킹 랩의 네트워크/인프라, 직접 만든 제로 트러스트 보안 Agent를 실었습니다.</p>
+            <p>지원 직무와 가장 가까운 네 작업입니다. 혼자 구축한 보안 실습 결과보고서, 팀 모의해킹 랩의 네트워크/인프라, 직접 만든 제로 트러스트 보안 Agent, 탐지에서 차단까지 이은 자동 차단 실습을 실었습니다.</p>
           </div>
         </div>
 
@@ -222,6 +222,55 @@
               </div>
             </details>
             <p class="links"><a href="defense/">과제 상세 페이지 열기 (단계별 검토 기록 · 1~12단계 규칙표)</a> · <a href="https://github.com/vinn81/zero-trust-security-agent">GitHub 저장소</a></p>
+            </div>
+          </article>
+          <article class="work">
+            <div class="work-visual" aria-hidden="true"><span class="display">AUTO</span><em>자동 차단 실습 · 혼자 구축 · 가상 실습망</em></div>
+            <div class="work-text">
+            <p class="tag">개인 홈 실습 · 혼자 구축 · 격리한 가상 실습망 (2026.11.26 ~ 12.01)</p>
+            <h3>자동 차단 실습 — 탐지에서 pfSense 차단까지</h3>
+            <ul class="work-stats">
+              <li><b>5 / 5</b><span>SSH 무차별 대입 자동 차단 (탐지→차단 반영 중앙값 1.4초)</span></li>
+              <li><b>0</b><span>정상 사용자 오차단 (정상 트래픽을 함께 흘리며 시험)</span></li>
+              <li><b>0 / 5</b><span>단순 SYN 스캔 탐지 (놓침, 한계로 기록)</span></li>
+            </ul>
+            <dl class="work-meta">
+              <div><dt>구성</dt><dd><span>pfSense CE 2.9.2</span><span>Suricata 8.0.8</span><span>Wazuh 4.14.11</span><span>Kali</span><span>UTM VM 5대</span></dd></div>
+              <div><dt>한 일</dt><dd><span>VM 설치·설정 실행</span><span>모든 시험 실행</span><span>차단 기준·시험 설계 결정</span></dd></div>
+              <div><dt>AI와 함께</dt><dd><span>스크립트·단위 시험 작성(Claude)</span><span>로그 판독 초안</span></dd></div>
+            </dl>
+            <p class="overview-label">개요</p>
+            <p>MacBook Air의 UTM 가상 머신 5대로 외부와 격리한 실습망을 만들고, target의 Suricata 경보를 Wazuh가 모으면 판단 스크립트가 기준에 맞는 출발지 주소를 pfSense 별칭(AUTOBLOCK)에 넣어 막고, 10분 뒤 자동으로 해제하게 구성했습니다. 공격 전에 격리 시험 7건을 먼저 했고, 그 과정에서 실습망 패킷이 Mac을 거쳐 집 네트워크로 나가는 경로를 찾아 규칙으로 막고 다시 시험했습니다.</p>
+            <p>차단 기준 3개는 정상 트래픽 30분 기준선(Suricata 경보 0건, SSH 실패 0건)을 근거로 정했습니다. Wazuh level 순서가 위험도와 맞지 않아(Suricata 경보 level 3, 웹 4xx level 5) level 대신 규칙 ID·Suricata 심각도·횟수로 판단합니다. 스크립트와 단위 시험은 AI(Claude)가 썼고, 차단 기준과 시험 설계는 AI의 추천안을 검토해 제가 정했으며, 모든 시험은 제가 실행했습니다.</p>
+            <table class="work-table">
+              <caption>공격 3종 × 5회 시험 결과 (정상 트래픽 동시 실행)</caption>
+              <thead><tr><th>시험 (Kali → target)</th><th>맞게 차단</th><th>놓침</th><th>오차단</th><th>탐지→차단 반영 중앙값</th></tr></thead>
+              <tbody>
+                <tr><td>nmap 버전 탐지 스캔</td><td>5/5 (사후 차단)</td><td>0</td><td>0</td><td>1.497초</td></tr>
+                <tr><td>nmap 단순 SYN 스캔</td><td>0/5</td><td>5/5</td><td>0</td><td>해당 없음</td></tr>
+                <tr><td>hydra SSH 무차별 대입</td><td>5/5</td><td>0</td><td>0</td><td>1.436초</td></tr>
+              </tbody>
+            </table>
+            <div class="work-shots">
+              <figure><a href="assets/works/ab-topology.webp" target="_blank" rel="noopener"><img src="assets/works/ab-topology.webp" width="1400" height="328" alt="구성도: 공격 망의 Kali와 정상 사용자, pfSense, 서버 망의 target과 wazuh. target 경보가 wazuh로 가고 wazuh가 pfSense에 차단 주소를 넣는 흐름" loading="lazy" decoding="async" /></a><figcaption>구성도 · 저장소 README의 구성도를 다시 그렸습니다</figcaption></figure>
+              <figure><a href="assets/works/ab-suricata-wazuh.webp" target="_blank" rel="noopener"><img src="assets/works/ab-suricata-wazuh.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: target의 Suricata 경보 1건이 수집됨" loading="lazy" decoding="async" /></a><figcaption>실제 화면 · target의 Suricata 경보가 Wazuh에 수집됨</figcaption></figure>
+              <figure><a href="assets/works/ab-pfsense-block-records.webp" target="_blank" rel="noopener"><img src="assets/works/ab-pfsense-block-records.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: 최근 30분 pfSense 차단 기록 1,316건" loading="lazy" decoding="async" /></a><figcaption>실제 화면 · pfSense 차단 기록이 Wazuh로 들어옴 (시험 전 점검, 30분 1,316건)</figcaption></figure>
+            </div>
+            <details class="story-more work-fold">
+              <summary>트러블슈팅 · 시험 중 마주친 3건 · 펼쳐 보기</summary>
+              <div class="work-trouble">
+              <ol>
+                <li><h4>실습망 패킷이 집 네트워크로 새어 나감</h4><dl><div><dt>원인</dt><dd>격리 시험 중 실습망 패킷이 Mac을 거쳐 집 네트워크로 나가는 경로가 있었습니다.</dd></div><div><dt>해결</dt><dd>Mac의 pf 규칙(mac-egress-guard.sh)으로 막고 격리 시험을 다시 돌렸습니다.</dd></div></dl></li>
+                <li><h4>실시간 모드에서 경보가 1건씩 빠짐</h4><dl><div><dt>원인</dt><dd>제가 낸 가설은 스크립트가 아직 다 쓰이지 않은 줄을 읽는다는 것이었고, 재현해서 확인했습니다.</dd></div><div><dt>해결</dt><dd>스크립트를 고쳤습니다(수정은 AI와 함께). 판단·기록만 하는 모의 모드로 먼저 시험한 뒤 실제 차단에 썼습니다.</dd></div></dl></li>
+                <li><h4>pfSense 필터를 다시 적용하면 차단 주소가 사라짐</h4><dl><div><dt>원인</dt><dd>필터를 다시 적용하자 스크립트가 넣은 주소가 테이블에서 빠졌습니다(시험으로 확인).</dd></div><div><dt>해결</dt><dd>5초마다 테이블을 확인해 빠진 주소를 다시 넣게 했습니다. Filter Reload 뒤 다시 넣기까지 6.3~7.4초였고, 테이블이 비워진 정확한 시각은 pfSense에 남지 않아 공백 길이는 재지 못했습니다.</dd></div></dl></li>
+              </ol>
+              </div>
+            </details>
+            <details class="story-more work-fold">
+              <summary>한계 · 확인하지 못한 것 · 펼쳐 보기</summary>
+              <p>버전 탐지 스캔은 경보가 스캔 끝에 나와 차단이 사후에 반영됐고, 스캔 직후 1초 간격 접근 5번 중 1~2번은 반영 전에 통과했습니다(후속 접근 전부 차단 0/5로 기록). 단순 SYN 스캔은 현재 규칙으로 경보가 없어 5번 모두 놓쳤습니다. 차단 중에는 Kali의 pfSense NTP 요청도 막혔습니다. Wazuh 수집 구간의 시간 변동과 pfSense 로그 시각이 늦은 이유는 원인을 확인하지 못했습니다. 공격자 1대·대상 1대·공격 3종·각 5회 규모라 실제 운영 환경 성능을 대표하지 않습니다.</p>
+            </details>
+            <p class="work-source">시험 수치는 실행 출력에서 옮겼고 회차별 원본 기록은 따로 보관하고 있습니다. 장비 식별 정보가 보이는 화면은 싣지 않았습니다.</p>
             </div>
           </article>
         </div>
