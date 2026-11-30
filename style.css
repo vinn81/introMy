@@ -1121,3 +1121,12 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   text-transform: none;
 }
 .foot-label, .overview-label, .evidence-label, .aleph-kicker, .lab-tag, .work .tag { color: var(--muted); font-weight: 600; }
+
+/* 대표작 결과표 */
+.work-table { width: 100%; margin: 4px 0 18px; border-collapse: collapse; font-size: 0.9rem; }
+.work-table caption { caption-side: top; text-align: left; padding-bottom: 8px; color: var(--subtle); font-size: 0.84rem; font-weight: 700; }
+.work-table th, .work-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.work-table th { color: var(--subtle); font-weight: 700; font-size: 0.82rem; }
+.work-table td:first-child { color: var(--text); }
+@media (max-width: 640px) { .work-table { display: block; overflow-x: auto; } .work-table th, .work-table td { white-space: nowrap; } }
+.work-shots img[src*="ab-topology"] { object-fit: contain; background: #0b1220; }
