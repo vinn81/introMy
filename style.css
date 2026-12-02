@@ -1081,7 +1081,6 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .work-table th { color: var(--subtle); font-weight: 700; font-size: 0.82rem; }
 .work-table td:first-child { color: var(--text); }
 @media (max-width: 640px) { .work-table { display: block; overflow-x: auto; } .work-table th, .work-table td { white-space: nowrap; } }
-.work-shots img[src*="ab-topology"] { object-fit: contain; background: #0b1220; }
 
 /* ───────── 대표작 카드 재디자인 ─────────
    장식용 그라데이션 칸을 없애고, 카드 맨 위에 종류 표지 → 제목 → 결과 숫자 → 근거 화면 순으로 둔다.
@@ -1129,3 +1128,9 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   .work-shots img { height: 190px; }
 }
 .work h3, .work-text p, .work-stats span, .work-shots figcaption { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 넓은 구성도는 한 줄 전체로, 잘리지 않게 */
+.work-shots .shot-wide { grid-column: 1 / -1; }
+.work-shots .shot-wide img { height: auto; object-fit: contain; }
+.work-shots:has(.shot-wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .work-shots:has(.shot-wide) { grid-template-columns: 1fr; } }
