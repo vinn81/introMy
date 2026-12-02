@@ -216,6 +216,8 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 0 0 4px rgba(125, 180, 240, 0.15);
 }
 .topbar-mid { display: none; }
+a.topbar-end { text-decoration: none; transition: background 160ms ease, border-color 160ms ease; }
+a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(125, 180, 240, 0.5); }
 .topbar-end {
   order: 2;
   padding: 6px 14px;
@@ -452,7 +454,7 @@ img { display: block; max-width: 100%; }
 .foot-label { color: var(--cyan); font-size: 0.74rem; font-weight: 600; }
 .hero-foot a { color: var(--text); text-decoration: none; }
 .hero-foot a:hover { color: var(--cyan); }
-.foot-desc { max-width: 30rem; color: var(--muted); font-size: 0.9rem; text-align: right; }
+.foot-desc { max-width: 30rem; margin-left: auto; color: var(--muted); font-size: 0.9rem; text-align: right; }
 
 /* ───────── 섹션 공통 ───────── */
 .section { padding: clamp(96px, 12vw, 150px) 0 0; }
