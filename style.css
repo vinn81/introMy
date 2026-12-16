@@ -217,18 +217,18 @@ img { display: block; max-width: 100%; }
 }
 .topbar-mid { display: none; }
 a.topbar-end { text-decoration: none; transition: background 160ms ease, border-color 160ms ease; }
-a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(125, 180, 240, 0.5); }
+a.topbar-end:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); border-color: var(--border-strong); }
 .topbar-end {
   order: 2;
   padding: 6px 14px;
-  color: var(--cyan);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   white-space: nowrap;
-  background: rgba(125, 180, 240, 0.07);
-  border: 1px solid rgba(125, 180, 240, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
   border-radius: 999px;
 }
 
@@ -302,7 +302,8 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 .hero h1 {
   margin: 0 0 18px;
   font-family: var(--font-head);
-  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem);
+  word-break: keep-all;
   line-height: 1.06;
   letter-spacing: -0.045em;
 }
@@ -314,8 +315,9 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 }
 .h-bold {
   font-weight: 800;
-  color: var(--cyan);
+  color: var(--text);
 }
+.h-bold em { color: var(--cyan); font-style: normal; }
 
 .oneliner {
   display: flex;
@@ -329,7 +331,7 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 }
 .oneliner::before {
   content: "//";
-  color: var(--cyan);
+  color: var(--subtle);
   font-family: var(--font-mono);
   font-weight: 700;
 }
@@ -372,7 +374,7 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 }
 .hero-current-label {
   display: block;
-  color: var(--teal);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -384,7 +386,7 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 .glance { padding: 26px; }
 .glance-title {
   margin: 0 0 8px;
-  color: var(--cyan);
+  color: var(--muted);
   font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -417,7 +419,7 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  color: var(--cyan);
+  color: var(--text);
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
@@ -425,22 +427,6 @@ a.topbar-end:hover { background: rgba(125, 180, 240, 0.16); border-color: rgba(1
 .glance-link::after { content: "→"; transition: transform 200ms ease; }
 .glance-link:hover::after { transform: translateX(4px); }
 
-/* 네트워크 그림: 원본은 크림 바탕이라 invert로 다크·시안 톤으로 뒤집어 쓴다 */
-.hero-art {
-  position: relative;
-  z-index: 0;
-  width: 100vw;
-  max-width: 2000px;
-  margin: clamp(20px, 3vw, 40px) 0 0 50%;
-  transform: translateX(-50%);
-}
-.hero-art img {
-  width: 100%;
-  height: auto;
-  filter: invert(1) saturate(1.15);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%);
-}
 
 .hero-foot {
   display: flex;
@@ -1026,7 +1012,6 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   .nav-links { order: 4; }
   .hero-foot { flex-direction: column; align-items: flex-start; }
   .foot-desc { text-align: left; }
-  .hero-art img { height: 240px; object-fit: cover; object-position: 50% 50%; }
   .lab-grid,
 .summary,
 .evidence-grid { grid-template-columns: 1fr; }
@@ -1086,12 +1071,8 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 
 /* ───────── 대표작 카드 재디자인 ─────────
    장식용 그라데이션 칸을 없애고, 카드 맨 위에 종류 표지 → 제목 → 결과 숫자 → 근거 화면 순으로 둔다.
-   프로젝트마다 표지 색만 달라 한눈에 구분되고, 문단은 읽기 좋은 폭으로 제한한다. */
-.work { --accent: var(--cyan); display: block; overflow: hidden; transition: border-color 260ms ease; }
-.work:nth-child(1) { --accent: #7db4f0; }
-.work:nth-child(2) { --accent: #fb9fae; }
-.work:nth-child(3) { --accent: #8cc7b8; }
-.work:nth-child(4) { --accent: #f2c879; }
+   카드 테두리·표지는 회색 한 가지(--accent)로 두고, 강조색은 결과 숫자에만 쓴다. 문단은 읽기 좋은 폭으로 제한한다. */
+.work { --accent: rgba(232, 238, 247, 0.55); display: block; overflow: hidden; transition: border-color 260ms ease; }
 .work:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .work-visual {
   display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
@@ -1136,3 +1117,41 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .work-shots .shot-wide img { height: auto; object-fit: contain; }
 .work-shots:has(.shot-wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .work-shots:has(.shot-wide) { grid-template-columns: 1fr; } }
+
+/* 대표작 · 카드마다 펼쳐 보이는 문제 해결 1건 */
+.work-problem { margin: 18px 0 12px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
+.work-problem .problem-title { margin: 0 0 12px; color: var(--text); font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+.work-problem dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.work-problem dl div { display: block; }
+.work-problem dt { margin: 0 0 4px; color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+.work-problem dd { margin: 0; color: #c3cedc; font-size: 0.86rem; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .work-problem dl { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ───────── 강조색 정리 ─────────
+   시안(--cyan)은 결과 숫자와 핵심어에만 쓴다. 라벨·링크·표지·장식은 흰색과 회색으로 둔다.
+   (키보드 포커스 테두리는 접근성을 위해 시안을 유지) */
+.lead strong { color: var(--cyan); font-weight: 700; }
+.work-stats b { color: var(--cyan); }
+.display, .work-visual .display { color: var(--text); }
+.brand::before { background: var(--muted); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06); }
+.hero-current-dot { background: var(--muted); }
+.nav-links a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.nav-toggle { color: var(--text); border-color: rgba(255, 255, 255, 0.16); }
+.story-more > summary { color: var(--text); }
+.site-foot a, .method a, .links a, .hero-foot a:hover, .doc-card:hover span:last-child { color: var(--text); text-decoration-color: rgba(232, 238, 247, 0.35); }
+.links a:hover, .site-foot a:hover { text-decoration-color: currentColor; }
+.foot-label, .lab-did dt, .summary-label, .doc-label, .band-photo figcaption, .work-trouble li::before, .work-problem dt { color: var(--muted); }
+.stack-sub { color: var(--text); }
+.stack-row-blue dt { color: var(--text); }
+.stack-row-blue dd span { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); }
+.stack-row-blue dd span:hover { border-color: rgba(255, 255, 255, 0.4); }
+.frame::before, .frame::after { border-color: rgba(255, 255, 255, 0.28); }
+.strength-toggle { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.2); }
+.strength-toggle:hover { color: var(--bg); background: var(--text); }
+.certificate-mark { color: var(--bg); background: var(--muted); }
+.evidence-badge { color: var(--muted); background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); }
+.evidence-card .quote { background: rgba(255, 255, 255, 0.03); }
+.lead, .oneliner { word-break: keep-all; text-wrap: pretty; }
+.hero-foot { margin-top: clamp(28px, 4vw, 48px); }
