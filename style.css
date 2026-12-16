@@ -1155,3 +1155,13 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .evidence-card .quote { background: rgba(255, 255, 255, 0.03); }
 .lead, .oneliner { word-break: keep-all; text-wrap: pretty; }
 .hero-foot { margin-top: clamp(28px, 4vw, 48px); }
+
+/* 모바일 상단 바: 이름(왼쪽)과 메뉴 버튼(오른쪽) 한 줄. GitHub 링크는 펼친 메뉴 안으로 옮긴다 */
+.nav-links .nav-github { display: none; }
+@media (max-width: 720px) {
+  .site-header { flex-wrap: nowrap; justify-content: space-between; }
+  .topbar-end { display: none; }
+  .nav-toggle { margin-left: auto; }
+  .nav-links { background: #090d16; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav-links .nav-github { display: flex; margin-top: 4px; padding-top: 14px; color: var(--muted); border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+}
