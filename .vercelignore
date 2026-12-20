@@ -1,7 +1,6 @@
 # 사이트에 필요 없는 내부 문서·기록·도구는 배포하지 않는다 (저장소에는 남는다)
 /.github
 /db
-/renew
 /scripts
 /tests
 /*.md

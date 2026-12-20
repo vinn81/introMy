@@ -5,10 +5,9 @@ node_modules/
 .vercel/
 data/
 *.log
-# 갱신 장치: 개인 기록 원문과 후보 문장은 공개 저장소에 올리지 않음
-renew/input/*
-!renew/input/*.example.csv
-renew/out/candidates.*
+# 개인 기록과 지원 서류는 공개 저장소에 올리지 않음
+/renew/
+/works/application.*
 submission/
 
 # 논문 본실험 답 240개(재현 패키지에서 로컬로만 만들어 씀)

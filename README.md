@@ -47,7 +47,6 @@ Browser
 │  └─ private.js
 ├─ db/
 │  └─ schema.sql
-├─ renew/              # 기록 갱신 장치(배포 제외)
 ├─ scripts/            # 산출물 생성(배포 제외)
 ├─ tests/              # app/ 판정 규칙 테스트(배포 제외)
 ├─ .env.example
