@@ -122,7 +122,6 @@ img { display: block; max-width: 100%; }
 .work,
 .lab,
 .stack,
-.frame,
 .aleph-note-card,
 .evidence-card,
 .private-lock-card,
@@ -335,11 +334,11 @@ a.topbar-end:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); 
   font-size: clamp(1rem, 1.25vw, 1.08rem);
 }
 
+.hero-status { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .hero-current {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  margin-top: 26px;
   padding: 12px 18px;
   border-radius: 999px;
   line-height: 1.35;
@@ -635,48 +634,6 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .stack-row-blue dd span:hover { border-color: var(--teal); }
 .stack-src { margin: 16px 0 0; color: var(--subtle); font-size: 0.8rem; }
 
-/* ───────── 05 프로필 ───────── */
-.profile-split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
-}
-.frame { padding: clamp(20px, 3vw, 36px); }
-/* 모서리 브래킷(시안) */
-.frame::before,
-.frame::after {
-  content: "";
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: var(--cyan);
-  border-style: solid;
-  pointer-events: none;
-}
-.frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: var(--radius); }
-.frame::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: var(--radius); }
-.profile-photo {
-  margin: 0;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
-.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px; }
-.summary-label {
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.summary-label span { color: var(--subtle); font-weight: 500; letter-spacing: 0; }
-.summary-value { margin: 4px 0 0; color: var(--text); font-size: 1.04rem; line-height: 1.5; }
-
-
-
 /* ───────── 07 ALEPH ───────── */
 
 
@@ -842,19 +799,19 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 
 
 /* ───────── 스크롤하면 나타나기 (brand.js가 reveal-ready를 붙일 때만) ───────── */
-.reveal-ready :is(.work, .lab, .stack, .glance, .frame, .aleph-note-card, .evidence-card, .private-lock-card) {
+.reveal-ready :is(.work, .lab, .stack, .glance, .aleph-note-card, .evidence-card, .private-lock-card) {
   transition:
     opacity 450ms var(--ease) var(--reveal-delay, 0ms),
     transform 450ms var(--ease) var(--reveal-delay, 0ms),
     border-color 260ms ease,
     box-shadow 360ms var(--ease);
 }
-.reveal-ready :is(.work, .lab, .stack, .glance, .frame, .aleph-note-card, .evidence-card, .private-lock-card):not(.is-visible) {
+.reveal-ready :is(.work, .lab, .stack, .glance, .aleph-note-card, .evidence-card, .private-lock-card):not(.is-visible) {
   opacity: 0;
   transform: translateY(12px);
 }
 @media print {
-  .reveal-ready :is(.work, .lab, .stack, .glance, .frame, .aleph-note-card, .evidence-card, .private-lock-card) {
+  .reveal-ready :is(.work, .lab, .stack, .glance, .aleph-note-card, .evidence-card, .private-lock-card) {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -865,9 +822,7 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   .site-header { flex-wrap: wrap; row-gap: 10px; }
   .nav-links { order: 3; flex-basis: 100%; justify-content: flex-start; margin: 0 -4px; }
   .topbar-end { margin-left: auto; }
-  .hero-grid,
-  .profile-split { grid-template-columns: 1fr; }
-  .profile-photo { max-width: 420px; }
+  .hero-grid { grid-template-columns: 1fr; }
 
   .lab-feature { grid-template-columns: 1fr; }
   .lab-feature .lab-figure { border-right: 0; border-bottom: 1px solid var(--border); }
@@ -933,7 +888,6 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
   .hero-foot { flex-direction: column; align-items: flex-start; }
   .foot-desc { text-align: left; }
   .lab-grid,
-.summary,
 .evidence-grid { grid-template-columns: 1fr; }
   .section-header { grid-template-columns: 1fr; }
 
@@ -979,8 +933,7 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .overview-label,
 .evidence-label,
 .aleph-kicker,
-.private-status,
-.summary-label {
+.private-status {
   font-family: var(--font-body);
   letter-spacing: 0;
   text-transform: none;
@@ -1075,14 +1028,12 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 .hero-foot a:hover { color: var(--text); text-decoration-color: rgba(232, 238, 247, 0.35); }
 .links a:hover, .site-foot a:hover { text-decoration-color: currentColor; }
 .lab-did dt,
-.summary-label,
 .work-trouble li::before,
 .work-problem dt { color: var(--muted); }
 .stack-sub { color: var(--text); }
 .stack-row-blue dt { color: var(--text); }
 .stack-row-blue dd span { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); }
 .stack-row-blue dd span:hover { border-color: rgba(255, 255, 255, 0.4); }
-.frame::before, .frame::after { border-color: rgba(255, 255, 255, 0.28); }
 
 
 .certificate-mark { color: var(--bg); background: var(--muted); }

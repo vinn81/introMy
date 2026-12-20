@@ -15,7 +15,7 @@
 
   // 나타나기 (style.css의 reveal-ready 목록과 같은 대상)
   const revealTargets = document.querySelectorAll(
-    ".work, .lab, .stack, .glance, .frame, .aleph-note-card, .evidence-card, .private-lock-card"
+    ".work, .lab, .stack, .glance, .aleph-note-card, .evidence-card, .private-lock-card"
   );
   if ("IntersectionObserver" in window) {
     document.documentElement.classList.add("reveal-ready");
@@ -53,7 +53,7 @@
   }
 
   // 카드 스포트라이트: 포인터 위치를 --mx/--my로 넘김 (마우스·펜만, 터치는 제외)
-  const spotlight = ".glance, .hero-current, .work, .lab, .stack, .frame, .aleph-note-card, .evidence-card, .private-lock-card, .private-content";
+  const spotlight = ".glance, .hero-current, .work, .lab, .stack, .aleph-note-card, .evidence-card, .private-lock-card, .private-content";
   let last = null;
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
