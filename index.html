@@ -68,7 +68,7 @@
             <span class="h-light">탐지에서 차단까지 <em>1.4초</em>,</span>
             <span class="h-bold">네트워크·인프라 보안 신입 김가빈</span>
           </h1>
-          <p class="oneliner">SSH 무차별 대입 5번 모두 자동 차단 · 혼자 구축한 가상 실습망</p>
+          <p class="oneliner">혼자 구축한 가상 실습망에서 SSH 무차별 대입 5번을 모두 자동 차단</p>
           <p class="lead">
             pfSense·Suricata·Wazuh를 이어 경보가 뜨면 출발지를 자동으로 막는 실습망입니다. 1.4초는 탐지에서 차단 반영까지의 중앙값입니다.
             단순 SYN 스캔은 5번 모두 놓쳐 한계로 적었습니다. 스크립트는 AI(Claude)가 썼고, 차단 기준 결정과 시험 실행은 제가 했습니다.
@@ -96,9 +96,9 @@
         <aside class="glance" aria-label="시험으로 확인한 것">
           <p class="glance-title">시험으로 확인한 것</p>
           <ul>
-            <li><b>5<small>/5</small></b><span>SSH 무차별 대입 자동 차단</span><em>정상 사용자 오차단 0 · 탐지→차단 중앙값 1.4초 · 자동 차단 실습</em></li>
-            <li><b>0<small>/5</small></b><span>단순 SYN 스캔 탐지</span><em>경보가 없어 5번 모두 놓침 · 한계로 기록</em></li>
-            <li><b>60<small>/60</small></b><span>존 접근제어 재시험 기대 일치</span><em>규칙 교체 전에는 차단 대상 25건이 통과 · PixelGate 팀 프로젝트</em></li>
+            <li><b>5<small>/5</small></b><span>SSH 무차별 대입 자동 차단</span><em>정상 사용자 오차단 0, 탐지→차단 중앙값 1.4초</em></li>
+            <li><b>8</b><span>IPsec VPN 장애 유형 재현·분석</span><em>힌트를 받은 1건과 틀린 1건 포함, 개인 실습</em></li>
+            <li><b>60<small>/60</small></b><span>존 접근제어 재시험 기대 일치</span><em>규칙 교체 전에는 차단 대상 25건이 통과, PixelGate 팀 프로젝트</em></li>
           </ul>
           <a class="glance-link" href="#works">대표작 자세히 보기</a>
         </aside>
@@ -115,13 +115,12 @@
 
           <div class="section-copy">
             <h2>대표작</h2>
-            <p>네트워크·인프라 보안 직무와 가까운 순서로 네 작업을 실었습니다. 탐지에서 차단까지 이은 자동 차단 실습, 본사와 지사를 잇고 장애를 분석한 IPsec VPN 실습, 팀 모의해킹 랩의 네트워크/인프라, 혼자 구축한 보안 실습 결과보고서입니다.</p>
+            <p>네트워크·인프라 보안 직무와 가까운 순서로 실었습니다.</p>
           </div>
         </div>
 
         <div class="work-grid">
           <article class="work">
-            <div class="work-visual" aria-hidden="true"><span class="display">AUTO</span><em>자동 차단 실습 · 혼자 구축 · 가상 실습망</em></div>
             <div class="work-text">
             <p class="tag">개인 홈 실습 · 혼자 구축 · 격리한 가상 실습망 (2026.11.26 ~ 12.01)</p>
             <h3>자동 차단 실습 — 탐지에서 pfSense 차단까지</h3>
@@ -131,12 +130,12 @@
               <li><b>0 / 5</b><span>단순 SYN 스캔 탐지 (놓침, 한계로 기록)</span></li>
             </ul>
             <div class="work-shots">
-              <figure class="shot-wide"><a href="assets/works/ab-diagram.webp" target="_blank" rel="noopener"><img src="assets/works/ab-diagram.webp" width="1288" height="558" alt="인프라 구성도: 공격 망의 Kali와 정상 사용자, pfSense, 서버 망의 target과 wazuh. target 경보가 wazuh로 가고, wazuh의 autoblock.py가 pfSense AUTOBLOCK 별칭에 출발지 주소를 넣어 차단하는 흐름과 선 읽는 법" loading="lazy" decoding="async" /></a><figcaption>구성도 · 실습망 구성과 경보 → 판단 → 차단 명령 흐름 (draw.io로 작성한 개인 프로젝트 슬라이드에서 가져왔습니다)</figcaption></figure>
-              <figure><a href="assets/works/ab-suricata-wazuh.webp" target="_blank" rel="noopener"><img src="assets/works/ab-suricata-wazuh.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: target의 Suricata 경보 1건이 수집됨" loading="lazy" decoding="async" /></a><figcaption>실제 화면 · target의 Suricata 경보가 Wazuh에 수집됨</figcaption></figure>
-              <figure><a href="assets/works/ab-pfsense-block-records.webp" target="_blank" rel="noopener"><img src="assets/works/ab-pfsense-block-records.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: 최근 30분 pfSense 차단 기록 1,316건" loading="lazy" decoding="async" /></a><figcaption>실제 화면 · pfSense 차단 기록이 Wazuh로 들어옴 (시험 전 점검, 30분 1,316건)</figcaption></figure>
+              <figure class="shot-wide"><a href="assets/works/ab-diagram.webp" target="_blank" rel="noopener"><img src="assets/works/ab-diagram.webp" width="1288" height="558" alt="인프라 구성도: 공격 망의 Kali와 정상 사용자, pfSense, 서버 망의 target과 wazuh. target 경보가 wazuh로 가고, wazuh의 autoblock.py가 pfSense AUTOBLOCK 별칭에 출발지 주소를 넣어 차단하는 흐름과 선 읽는 법" loading="lazy" decoding="async" /></a><figcaption>구성도: 실습망 구성과 경보 → 판단 → 차단 명령 흐름 (draw.io로 작성한 개인 프로젝트 슬라이드에서 가져왔습니다)</figcaption></figure>
+              <figure><a href="assets/works/ab-suricata-wazuh.webp" target="_blank" rel="noopener"><img src="assets/works/ab-suricata-wazuh.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: target의 Suricata 경보 1건이 수집됨" loading="lazy" decoding="async" /></a><figcaption>실제 화면: target의 Suricata 경보가 Wazuh에 수집됨</figcaption></figure>
+              <figure><a href="assets/works/ab-pfsense-block-records.webp" target="_blank" rel="noopener"><img src="assets/works/ab-pfsense-block-records.webp" width="960" height="610" alt="Wazuh Threat Hunting 화면: 최근 30분 pfSense 차단 기록 1,316건" loading="lazy" decoding="async" /></a><figcaption>실제 화면: pfSense 차단 기록이 Wazuh로 들어옴 (시험 전 점검, 30분 1,316건)</figcaption></figure>
             </div>
             <div class="work-problem">
-              <p class="problem-title">문제 해결 · 패킷 유출 경로를 막고 격리 시험 7건 모두 통과</p>
+              <p class="problem-title">문제 해결: 패킷 유출 경로를 막고 격리 시험 7건 모두 통과</p>
               <dl>
                 <div><dt>문제</dt><dd>격리 시험 중 실습망 패킷이 Mac을 거쳐 집 네트워크로 나가는 경로가 있었습니다.</dd></div>
                 <div><dt>한 일</dt><dd>Mac의 pf 규칙(mac-egress-guard.sh)으로 그 경로를 막았습니다.</dd></div>
@@ -144,27 +143,29 @@
               </dl>
             </div>
             <p class="overview-label">개요</p>
-            <p>MacBook Air의 UTM 가상 머신 5대로 외부와 격리한 실습망을 만들고, target의 Suricata 경보를 Wazuh가 모으면 판단 스크립트가 기준에 맞는 출발지 주소를 pfSense 별칭(AUTOBLOCK)에 넣어 막고, 10분 뒤 자동으로 해제하게 구성했습니다. 공격 전에 격리 시험 7건을 먼저 했고, 그 과정에서 실습망 패킷이 Mac을 거쳐 집 네트워크로 나가는 경로를 찾아 규칙으로 막고 다시 시험했습니다.</p>
+            <p>MacBook Air의 UTM 가상 머신 5대로 외부와 격리한 실습망을 만들고, target의 Suricata 경보를 Wazuh가 모으면 판단 스크립트가 기준에 맞는 출발지 주소를 pfSense 별칭(AUTOBLOCK)에 넣어 막고, 10분 뒤 자동으로 해제하게 구성했습니다.</p>
             <dl class="work-meta">
               <div><dt>구성</dt><dd><span>pfSense CE 2.9.2</span><span>Suricata 8.0.8</span><span>Wazuh 4.14.11</span><span>Kali</span><span>UTM VM 5대</span></dd></div>
               <div><dt>한 일</dt><dd><span>VM 설치·설정 실행</span><span>모든 시험 실행</span><span>차단 기준·시험 설계 결정</span></dd></div>
               <div><dt>AI와 함께</dt><dd><span>스크립트·단위 시험 작성(Claude)</span><span>로그 판독 초안</span></dd></div>
             </dl>
             <details class="story-more work-fold">
-              <summary>자세한 과정 · 시험 결과표 · 펼쳐 보기</summary>
+              <summary>자세한 과정과 시험 결과표</summary>
             <p>차단 기준 3개는 정상 트래픽 30분 기준선(Suricata 경보 0건, SSH 실패 0건)을 근거로 정했습니다. Wazuh level 순서가 위험도와 맞지 않아(Suricata 경보 level 3, 웹 4xx level 5) level 대신 규칙 ID·Suricata 심각도·횟수로 판단합니다. 스크립트와 단위 시험은 AI(Claude)가 썼고, 차단 기준과 시험 설계는 AI의 추천안을 검토해 제가 정했으며, 모든 시험은 제가 실행했습니다.</p>
+            <div class="table-scroll" role="region" aria-label="공격 3종 × 5회 시험 결과 (정상 트래픽 동시 실행)" tabindex="0">
             <table class="work-table">
               <caption>공격 3종 × 5회 시험 결과 (정상 트래픽 동시 실행)</caption>
-              <thead><tr><th>시험 (Kali → target)</th><th>맞게 차단</th><th>놓침</th><th>오차단</th><th>탐지→차단 반영 중앙값</th></tr></thead>
+              <thead><tr><th scope="col">시험 (Kali → target)</th><th scope="col">맞게 차단</th><th scope="col">놓침</th><th scope="col">오차단</th><th scope="col">탐지→차단 반영 중앙값</th></tr></thead>
               <tbody>
                 <tr><td>nmap 버전 탐지 스캔</td><td>5/5 (사후 차단)</td><td>0</td><td>0</td><td>1.497초</td></tr>
                 <tr><td>nmap 단순 SYN 스캔</td><td>0/5</td><td>5/5</td><td>0</td><td>해당 없음</td></tr>
                 <tr><td>hydra SSH 무차별 대입</td><td>5/5</td><td>0</td><td>0</td><td>1.436초</td></tr>
               </tbody>
             </table>
+            </div>
             </details>
             <details class="story-more work-fold">
-              <summary>트러블슈팅 · 나머지 2건 · 펼쳐 보기</summary>
+              <summary>트러블슈팅 나머지 2건</summary>
               <div class="work-trouble">
               <ol>
                 <li><h4>실시간 모드에서 경보가 1건씩 빠짐</h4><dl><div><dt>원인</dt><dd>제가 낸 가설은 스크립트가 아직 다 쓰이지 않은 줄을 읽는다는 것이었고, 재현해서 확인했습니다.</dd></div><div><dt>해결</dt><dd>스크립트를 고쳤습니다(수정은 AI와 함께). 판단·기록만 하는 모의 모드로 먼저 시험한 뒤 실제 차단에 썼습니다.</dd></div></dl></li>
@@ -173,29 +174,28 @@
               </div>
             </details>
             <details class="story-more work-fold">
-              <summary>한계 · 확인하지 못한 것 · 펼쳐 보기</summary>
+              <summary>한계와 확인하지 못한 것</summary>
               <p>버전 탐지 스캔은 경보가 스캔 끝에 나와 차단이 사후에 반영됐고, 스캔 직후 1초 간격 접근 5번 중 1~2번은 반영 전에 통과했습니다(후속 접근을 모두 막은 회차는 5회 중 0회). 단순 SYN 스캔은 현재 규칙으로 경보가 없어 5번 모두 놓쳤습니다. 차단 중에는 Kali의 pfSense NTP 요청도 막혔습니다. Wazuh 수집 구간의 시간 변동과 pfSense 로그 시각이 늦은 이유는 원인을 확인하지 못했습니다. 공격자 1대·대상 1대·공격 3종·각 5회 규모라 실제 운영 환경 성능을 대표하지 않습니다.</p>
             </details>
             <p class="work-source">시험 수치는 실행 출력에서 옮겼고 회차별 원본 기록은 따로 보관하고 있습니다. 장비 식별 정보가 보이는 화면은 싣지 않았습니다.</p>
             </div>
           </article>
           <article class="work">
-            <div class="work-visual" aria-hidden="true"><span class="display">IPSEC</span><em>사이트 간 VPN · 개인 실습 · 가상 환경</em></div>
             <div class="work-text">
             <p class="tag">개인 실습 · 가상 환경(MacBook Air UTM) (2026.12.14 ~ 12.20)</p>
             <h3>IPsec 사이트 간 VPN — 구축부터 장애 8개 분석까지</h3>
             <ul class="work-stats">
               <li><b>100 / 100</b><span>터널 ping 성공 (양쪽 패킷 수 112개로 일치)</span></li>
               <li><b>20 → 0</b><span>인터넷 구간에 보인 내부 주소 줄 수 (표식 글자는 2줄 → 0줄)</span></li>
-              <li><b>8</b><span>재현하고 원인을 확정한 장애 유형 (힌트를 받은 건은 아래에 표시)</span></li>
+              <li><b>8</b><span>재현해 분석한 장애 유형 (힌트를 받은 1건과 틀린 1건은 아래에 표시)</span></li>
             </ul>
             <div class="work-shots">
-              <figure class="shot-wide"><a href="assets/works/ipsec-topology-simple.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="assets/works/ipsec-topology-simple-m.svg" width="340" height="576" /><img src="assets/works/ipsec-topology-simple.svg" width="1180" height="330" alt="간단 구성도: 본사 PC와 본사 방화벽 pfSense, 모의 인터넷, 지사 VPN 장비 strongSwan, 지사 PC가 한 줄로 이어지고 본사 방화벽과 지사 VPN 장비 사이에 IKEv2 IPsec 터널이 놓인 모습" loading="lazy" decoding="async" /></picture></a><figcaption>간단 구성도 · 실습 기록의 주소표를 보고 다시 그렸습니다. 실습 때 쓴 원본 구성도와는 다른 그림입니다</figcaption></figure>
-              <figure class="shot-log"><a href="assets/works/ipsec-wire-compare.webp" target="_blank" rel="noopener"><img src="assets/works/ipsec-wire-compare.webp" width="760" height="183" alt="인터넷 구간 캡처 집계: d02-plain은 표식 2, 10.x 20, ESP 0이고 d04-wire는 표식 0, 10.x 0, ESP 20" loading="lazy" decoding="async" /></a><figcaption>인터넷 구간 캡처 비교 · 위(d02-plain)는 평문, 아래(d04-wire)는 터널 (텍스트 출력을 이미지로 바꾼 것)</figcaption></figure>
-              <figure class="shot-log"><a href="assets/works/ipsec-esp-block.webp" target="_blank" rel="noopener"><img src="assets/works/ipsec-esp-block.webp" width="1000" height="420" alt="지사 장비 기록: 터널은 INSTALLED 상태인데 들어온 패킷 0개, 나간 패킷 11개. WAN에서 본 UDP 500은 3/3, ESP는 11/0" loading="lazy" decoding="async" /></a><figcaption>ESP가 막혔을 때 지사 장비 기록 · 터널은 INSTALLED, ESP는 나감 11 / 들어옴 0 (텍스트 출력을 이미지로 바꾼 것)</figcaption></figure>
+              <figure class="shot-wide"><a href="assets/works/ipsec-topology-simple.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="assets/works/ipsec-topology-simple-m.svg" width="340" height="576" /><img src="assets/works/ipsec-topology-simple.svg" width="1180" height="330" alt="간단 구성도: 본사 PC와 본사 방화벽 pfSense, 모의 인터넷, 지사 VPN 장비 strongSwan, 지사 PC가 한 줄로 이어지고 본사 방화벽과 지사 VPN 장비 사이에 IKEv2 IPsec 터널이 놓인 모습" loading="lazy" decoding="async" /></picture></a><figcaption>간단 구성도: 실습 기록의 주소표를 보고 다시 그렸습니다. 실습 때 쓴 원본 구성도와는 다른 그림입니다</figcaption></figure>
+              <figure class="shot-log"><a href="assets/works/ipsec-wire-compare.webp" target="_blank" rel="noopener"><img src="assets/works/ipsec-wire-compare.webp" width="760" height="183" alt="인터넷 구간 캡처 집계: d02-plain은 표식 2, 10.x 20, ESP 0이고 d04-wire는 표식 0, 10.x 0, ESP 20" loading="lazy" decoding="async" /></a><figcaption>인터넷 구간 캡처 비교: 위(d02-plain)는 평문, 아래(d04-wire)는 터널 (텍스트 출력을 이미지로 바꾼 것)</figcaption></figure>
+              <figure class="shot-log"><a href="assets/works/ipsec-esp-block.webp" target="_blank" rel="noopener"><img src="assets/works/ipsec-esp-block.webp" width="1000" height="420" alt="지사 장비 기록: 터널은 INSTALLED 상태인데 들어온 패킷 0개, 나간 패킷 11개. WAN에서 본 UDP 500은 3/3, ESP는 11/0" loading="lazy" decoding="async" /></a><figcaption>ESP가 막혔을 때 지사 장비 기록: 터널은 INSTALLED, ESP는 나감 11 / 들어옴 0 (텍스트 출력을 이미지로 바꾼 것)</figcaption></figure>
             </div>
             <div class="work-problem">
-              <p class="problem-title">문제 해결 · 연결된 터널에서 통신만 끊긴 원인을 ESP 차단으로 확정</p>
+              <p class="problem-title">문제 해결: 연결된 터널에서 통신만 끊긴 원인을 ESP 차단으로 확정</p>
               <dl>
                 <div><dt>문제</dt><dd>1·2단계가 모두 연결로 보이는데 지사 PC에서 본사 PC로 보낸 ping이 0/12였습니다.</dd></div>
                 <div><dt>한 일</dt><dd>지사 장비 WAN에서 나간 패킷과 들어온 패킷 수를 비교했습니다. UDP 500은 3개가 나가 3개가 들어왔고, ESP는 11개가 나가 하나도 들어오지 않았습니다.</dd></div>
@@ -210,10 +210,11 @@
               <div><dt>AI와 함께</dt><dd><span>장애 재현·로그 수집·복구 명령 실행(Claude)</span><span>암호화 비교·평문 누출 시험 실행(Claude)</span><span>시험 전 예상 결과 작성</span><span>스크립트·지사 설정 틀 작성</span></dd></div>
             </dl>
             <details class="story-more work-fold">
-              <summary>시험 결과표 · 펼쳐 보기</summary>
+              <summary>시험 결과표</summary>
+            <div class="table-scroll" role="region" aria-label="터널 수립 뒤 확인한 것" tabindex="0">
             <table class="work-table">
               <caption>터널 수립 뒤 확인한 것</caption>
-              <thead><tr><th>확인한 것</th><th>결과</th></tr></thead>
+              <thead><tr><th scope="col">확인한 것</th><th scope="col">결과</th></tr></thead>
               <tbody>
                 <tr><td>터널 통신</td><td>양방향 정상, ping 100/100</td></tr>
                 <tr><td>암호화 전후 (인터넷 구간, 같은 웹 접속)</td><td>내부 주소 20줄 → 0줄, 표식 글자 2줄 → 0줄, ESP 0줄 → 20줄</td></tr>
@@ -221,27 +222,30 @@
                 <tr><td>재부팅 후</td><td>차단 규칙 유지, 터널 자동 연결</td></tr>
               </tbody>
             </table>
+            </div>
             </details>
             <details class="story-more work-fold">
-              <summary>장애 8개 · 원인 근거와 해결 · 펼쳐 보기</summary>
+              <summary>장애 8개의 원인 근거와 해결</summary>
+            <div class="table-scroll" role="region" aria-label="재현한 장애와 원인을 확정한 근거" tabindex="0">
             <table class="work-table">
               <caption>재현한 장애와 원인을 확정한 근거</caption>
-              <thead><tr><th>번호</th><th>장애</th><th>원인을 확정한 근거</th><th>해결</th></tr></thead>
+              <thead><tr><th scope="col">번호</th><th scope="col">장애</th><th scope="col">원인을 확정한 근거</th><th scope="col">해결</th></tr></thead>
               <tbody>
                 <tr><td>1</td><td>PSK 불일치</td><td>본사 로그 MAC mismatched</td><td>PSK를 같게 맞춤</td></tr>
                 <tr><td>2</td><td>1단계 DH 그룹 불일치</td><td>첫 교환에서 NO_PROPOSAL_CHOSEN</td><td>그룹 14로 맞춤</td></tr>
                 <tr><td>3</td><td>2단계 PFS 불일치</td><td>키 교체 때 실패</td><td>PFS를 그룹 14로 맞춤</td></tr>
                 <tr><td>4</td><td>터널 대역 불일치</td><td>본사 /25, 지사 /24</td><td>본사를 /24로 변경</td></tr>
                 <tr><td>5</td><td>NAT 뒤 지사의 ID 불일치</td><td>본사 로그 no matching peer config found</td><td>ID만 원래 값으로 변경</td></tr>
-                <tr><td>6</td><td>UDP 500·4500·ESP 차단</td><td>중간 구간 양쪽의 패킷 수 비교</td><td>차단 해제</td></tr>
+                <tr><td>6</td><td>UDP 500·4500·ESP 차단</td><td>지사 장비 WAN의 송수신 패킷 수 비교</td><td>차단 해제</td></tr>
                 <tr><td>7</td><td>큰 패킷만 손실 (MTU)</td><td>최대 ping 1410 → 1298바이트</td><td>MSS 1280</td></tr>
                 <tr><td>8</td><td>NAT 예외 누락</td><td>출발지가 공인 주소로 바뀐 평문 패킷</td><td>NAT 예외 추가</td></tr>
               </tbody>
             </table>
+            </div>
               <p>장애는 Claude가 원인을 숨기고 재현했습니다. 2·3·5·7·8번은 힌트 없이 원인을 찾았고, 6번은 세 상황을 모두 맞혔습니다. 1번은 실패 지점까지 직접 찾은 뒤, 후보를 ID와 PSK로 좁혀 준 힌트와 본사 로그를 받고 원인을 찾았습니다. 4번은 범위 계산과 패킷 흐름은 맞혔지만, 설정이 잘못된 장비를 지사로 짚어 틀렸습니다(정답은 본사).</p>
             </details>
             <details class="story-more work-fold">
-              <summary>트러블슈팅 · 나머지 3건 · 펼쳐 보기</summary>
+              <summary>트러블슈팅 나머지 3건</summary>
               <div class="work-trouble">
               <ol>
                 <li><h4>NAT가 없는데 UDP 4500을 사용함</h4><dl><div><dt>원인</dt><dd>ESP가 UDP로 싸이지 않았고 설계에도 NAT가 없어 NAT를 먼저 배제했습니다. 남은 후보는 값을 적지 않아 기본값(켜짐)으로 동작한 MOBIKE였습니다.</dd></div><div><dt>해결</dt><dd>지사에 mobike = no 한 줄만 추가해 다시 협상하자 메시지 4개가 모두 UDP 500을 썼고 4500은 0줄이었습니다.</dd></div></dl></li>
@@ -251,14 +255,13 @@
               </div>
             </details>
             <details class="story-more work-fold">
-              <summary>한계 · 확인하지 못한 것 · 펼쳐 보기</summary>
+              <summary>한계와 확인하지 못한 것</summary>
               <p>모두 가상 환경입니다. pfSense도 내부에서 strongSwan을 쓰므로 다른 제조사 장비와의 연동은 검증하지 못했습니다. 상용 장비, 인증서 인증, IKEv1, 백업 복원은 미확인입니다. 백업 #2는 PSK가 들어 있어 로컬에만 보관하고 있고 복원 시험은 하지 않았습니다. 평문 차단 규칙은 NAT보다 먼저 검사하므로, NAT로 주소가 바뀐 뒤의 유출은 막지 못합니다.</p>
             </details>
             <p class="work-source">시험 수치는 실행 기록에서 옮겼고, 증거 파일 196개의 해시 목록(SHA256SUMS)을 보관하고 있습니다. 원본은 요청하시면 보여드릴 수 있습니다.</p>
             </div>
           </article>
           <article class="work">
-            <div class="work-visual" aria-hidden="true"><span class="display">RED·BLUE</span><em>PixelGate 모의해킹 · 팀 4명 · 네트워크/인프라</em></div>
             <div class="work-text">
             <p class="tag">팀 프로젝트 · 가상 게임사 Red/Blue 모의해킹 · 네트워크/인프라 담당 (2026.10.29 ~ 11.11)</p>
             <h3>PixelGate 모의해킹 랩 — 존 분리와 탐지, 그리고 직접 한 공격</h3>
@@ -268,12 +271,12 @@
               <li><b>3 / 5</b><span>공격 시나리오 전 구간 탐지·차단 (팀 결과)</span></li>
             </ul>
             <div class="work-shots">
-              <figure><a href="assets/works/pg-topology.webp" target="_blank" rel="noopener"><img src="assets/works/pg-topology.webp" width="869" height="610" alt="인프라 구성도: 외부 공격 구간(Kali)과 pfSense 방화벽, DMZ·GAME·INTERNAL·OFFICE·SOC 5개 존과 Wazuh SIEM 로그 수집 경로" loading="lazy" decoding="async" /></a><figcaption>구성도 · pfSense로 나눈 6개 존과 OpenVPN 접속</figcaption></figure>
-              <figure class="shot-bottom"><a href="assets/works/pg-pivot-block.webp" target="_blank" rel="noopener"><img src="assets/works/pg-pivot-block.webp" width="781" height="765" alt="GAME에서 INTERNAL DB 3306으로 향한 비인가 접속 시도: Suricata 탐지 2건과 pfSense 차단 34건 로그" loading="lazy" decoding="async" /></a><figcaption>횡적 이동 시도 · pfSense 차단 34건 + Suricata 탐지 2건</figcaption></figure>
-              <figure class="shot-bottom"><a href="assets/works/pg-revshell-block.webp" target="_blank" rel="noopener"><img src="assets/works/pg-revshell-block.webp" width="858" height="776" alt="리버스쉘 콜백 시도: Suricata INTERNAL 인스턴스 탐지 0건과 pfSense VPN_INTERNAL deny all 차단 9건 로그" loading="lazy" decoding="async" /></a><figcaption>리버스쉘 콜백 · 차단 9건, 그러나 Suricata 탐지 0건 (보고서 원본의 소제목 두 개가 서로 바뀌어 있습니다. 위가 Suricata, 아래가 pfSense 로그입니다)</figcaption></figure>
+              <figure><a href="assets/works/pg-topology.webp" target="_blank" rel="noopener"><img src="assets/works/pg-topology.webp" width="869" height="610" alt="인프라 구성도: 외부 공격 구간(Kali)과 pfSense 방화벽, DMZ·GAME·INTERNAL·OFFICE·SOC 5개 존과 Wazuh SIEM 로그 수집 경로" loading="lazy" decoding="async" /></a><figcaption>구성도: pfSense로 나눈 6개 존과 OpenVPN 접속</figcaption></figure>
+              <figure class="shot-bottom"><a href="assets/works/pg-pivot-block.webp" target="_blank" rel="noopener"><img src="assets/works/pg-pivot-block.webp" width="781" height="765" alt="GAME에서 INTERNAL DB 3306으로 향한 비인가 접속 시도: Suricata 탐지 2건과 pfSense 차단 34건 로그" loading="lazy" decoding="async" /></a><figcaption>횡적 이동 시도: pfSense 차단 34건 + Suricata 탐지 2건</figcaption></figure>
+              <figure class="shot-bottom"><a href="assets/works/pg-revshell-block.webp" target="_blank" rel="noopener"><img src="assets/works/pg-revshell-block.webp" width="858" height="776" alt="리버스쉘 콜백 시도: Suricata INTERNAL 인스턴스 탐지 0건과 pfSense VPN_INTERNAL deny all 차단 9건 로그" loading="lazy" decoding="async" /></a><figcaption>리버스쉘 콜백: 차단 9건, 그러나 Suricata 탐지 0건 (보고서 원본의 소제목 두 개가 서로 바뀌어 있습니다. 위가 Suricata, 아래가 pfSense 로그입니다)</figcaption></figure>
             </div>
             <div class="work-problem">
-              <p class="problem-title">문제 해결 · 임시 전체 허용 규칙을 지워 60건 모두 기대와 일치</p>
+              <p class="problem-title">문제 해결: 임시 전체 허용 규칙을 지워 60건 모두 기대와 일치</p>
               <dl>
                 <div><dt>문제</dt><dd>VPN 인터페이스로 들어온 트래픽을 임시 전체 허용 규칙(pass any)이 먼저 판정해, 존의 deny all이 쓰이지 않았습니다. 접근제어 시험에서 차단 대상 25건이 통과했고, Kali에서는 내부 대상 10곳에 모두 접속됐습니다.</dd></div>
                 <div><dt>한 일</dt><dd>pass any를 지우고 존별 허용 목록 + VPN_&lt;존&gt; deny all(로그)로 바꿨습니다.</dd></div>
@@ -281,18 +284,18 @@
               </dl>
             </div>
             <p class="overview-label">개요</p>
-            <p>확률형 카드 웹게임을 가상 게임사 PixelGate의 서비스로 놓고, 공격(Red)과 방어(Blue)를 번갈아 수행한 팀 프로젝트입니다. 저는 네트워크/인프라를 맡아 pfSense 한 대로 WAN_NET·DMZ·GAME·INTERNAL·OFFICE·SOC 6개 존을 나누고 존별 최소 권한 규칙(허용 목록 + deny all)을 적용했습니다. 팀원 4명의 PC에 흩어진 VM은 학원 LAN 위에서 OpenVPN L2(TAP) 서버 6개로 같은 존에 붙였고, 10단계 접속 가이드를 만들어 비전문 팀원도 따라 하게 했습니다.</p>
+            <p>확률형 카드 웹게임을 가상 게임사 PixelGate의 서비스로 놓고, 공격(Red)과 방어(Blue)를 번갈아 수행한 팀 프로젝트입니다. 저는 네트워크/인프라를 맡아 pfSense 한 대로 WAN_NET·DMZ·GAME·INTERNAL·OFFICE·SOC 6개 존을 나누고 존별 최소 권한 규칙(허용 목록 + deny all)을 적용했습니다. 팀원 4명의 PC에 흩어진 VM은 학원 LAN 위에서 OpenVPN L2(TAP) 서버 6개로 같은 존에 붙였고, 10단계 접속 가이드를 만들어 팀원들이 같은 순서로 접속하게 했습니다.</p>
             <dl class="work-meta">
               <div><dt>구성</dt><dd><span>pfSense CE 2.7.2</span><span>OpenVPN (TAP, L2)</span><span>Suricata</span><span>Wazuh</span><span>ModSecurity</span><span>Kali</span></dd></div>
               <div><dt>맡은 일</dt><dd><span>존 분리·방화벽 규칙</span><span>OpenVPN 접속 구조</span><span>Suricata 탐지</span><span>외부 공격자(Kali)</span></dd></div>
               <div><dt>범위</dt><dd><span>팀 4명</span><span>Wazuh·WAF·게임 서버는 팀원 담당</span></dd></div>
             </dl>
             <details class="story-more work-fold">
-              <summary>자세한 과정 · 펼쳐 보기</summary>
-            <p>탐지는 Suricata 인스턴스 7개(존 6 + VPN_WAN)를 IDS 모드로 두고 pfSense 로그를 Wazuh까지 보내 경보가 SIEM에 닿았습니다. 팀이 준 탐지 룰 19개는 14031개 룰이 오류 없이 적재되는지, HOME_NET 설정이 맞는지 검증했고, 제가 쓴 LAB 룰 2개로 Kali의 ping·SYN 스캔에 경보가 떴습니다. 공격 라운드에서는 Kali 공격자 역할도 맡았습니다. 5개 시나리오 중 SQLi·XSS, 횡적 이동 시도, 무차별 대입은 탐지·차단됐고, 두 가지(GM-Portal→OFFICE 무차별 대입, INTERNAL 리버스쉘 콜백)는 Suricata가 탐지하지 못했습니다(아래 한계).</p>
+              <summary>자세한 과정</summary>
+            <p>탐지는 Suricata 인스턴스 7개(존 6 + VPN_WAN)를 IDS 모드로 두고 pfSense 로그를 Wazuh까지 보내 경보가 SIEM에 닿았습니다. 팀이 준 탐지 룰 19개는 14,031개 룰이 오류 없이 적재되는지, HOME_NET 설정이 맞는지 검증했고, 제가 쓴 LAB 룰 2개로 Kali의 ping·SYN 스캔에 경보가 떴습니다. 공격 라운드에서는 Kali 공격자 역할도 맡았습니다. 5개 시나리오 중 SQLi·XSS, 횡적 이동 시도, 무차별 대입은 탐지·차단됐고, 두 가지(GM-Portal→OFFICE 무차별 대입, INTERNAL 리버스쉘 콜백)는 Suricata가 탐지하지 못했습니다(아래 한계).</p>
             </details>
             <details class="story-more work-fold">
-              <summary>트러블슈팅 · 나머지 2건 · 펼쳐 보기</summary>
+              <summary>트러블슈팅 나머지 2건</summary>
               <div class="work-trouble">
               <ol>
                 <li><h4>Kali에서 Web-Portal에 접속되지 않음</h4><dl><div><dt>원인</dt><dd>VPN·방화벽·서버·오프로딩을 층별로 나눠 확인했습니다. “서비스가 안 떠 있다”고 한 처음 결론은 서버에 들어가 재확인하자 틀렸고(nginx 정상, 자기 자신 curl 200), 오프로딩 가설도 꺼 봐도 같아 버렸습니다. 진짜 원인은 Web-Portal VM에 공격자 구간(10.10.10.0/24)으로 돌아가는 경로가 없어 SYN-ACK가 학원 LAN 쪽으로 나가던 비대칭 라우팅이었습니다.</dd></div><div><dt>해결</dt><dd>VM에 10.10.10.0/24 경로를 추가해 정상화했습니다. 재부팅하면 사라지므로 netplan에 영구 등록하도록 담당 팀원에게 넘겼습니다(확인 대기).</dd></div></dl></li>
@@ -301,14 +304,13 @@
               </div>
             </details>
             <details class="story-more work-fold">
-              <summary>한계 · 팀 보고서에서 확인된 점 · 펼쳐 보기</summary>
+              <summary>팀 보고서에서 확인된 한계</summary>
               <p>GM-Portal→OFFICE 구간의 무차별 대입 시도와 INTERNAL 리버스쉘 콜백은 방화벽이 허용·차단한 것과 별개로 Suricata 경보가 0건이었습니다. 트래픽이 VPN 인터페이스를 지나는 구간은 탐지 인스턴스가 못 보는 사각지대가 있다는 뜻이고, auditd가 없어 sudo 실패의 커널 수준 로그도 확보하지 못했습니다. 이 둘은 탐지 범위를 넓히는 다음 과제로 남겼습니다.</p>
             </details>
             <p class="work-source">팀 보고서 「레드는 못말려 #Catch me」(오이시큐어)에 정리했고, 위 화면은 보고서에서 가져왔습니다.</p>
             </div>
           </article>
           <article class="work">
-            <div class="work-visual" aria-hidden="true"><span class="display">LAB</span><em>Security Labs · 결과보고서 9쪽</em></div>
             <div class="work-text">
             <p class="tag">보안 실습 결과보고서 · 혼자 구축</p>
             <h3>Security Labs — 네트워크 분리부터 탐지·관제까지</h3>
@@ -318,12 +320,12 @@
               <li><b>3 / 3</b><span>Snort 룰 실탐지</span></li>
             </ul>
             <div class="work-shots">
-              <figure><a href="assets/works/hsl-topology.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-topology.webp" width="1173" height="698" alt="GNS3 구성도: ASAv를 가운데 두고 Inside(pfSense·Earth), DMZ(DNS·OSSEC·Zabbix·Web-DB·Wazuh·PMM), Outside(NIDS와 VLAN 10·20·30)로 나눈 망" loading="lazy" decoding="async" /></a><figcaption>망 구성 · VLAN 3개와 ASAv로 나눈 Inside·DMZ·Outside</figcaption></figure>
-              <figure><a href="assets/works/hsl-snort-alerts.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-snort-alerts.webp" width="661" height="521" alt="Snort 3 콘솔: 직접 작성한 ICMP Echo Request, HTTP Web Access, TCP SYN Scan 룰의 경보가 출력된 화면" loading="lazy" decoding="async" /></a><figcaption>Snort 3 · 직접 쓴 룰 3개의 경보</figcaption></figure>
-              <figure><a href="assets/works/hsl-wazuh-384.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-wazuh-384.webp" width="1400" height="617" alt="Wazuh Threat Hunting 화면: 최근 24시간 384 hits, 에이전트별 PAM 로그인·rootcheck 이벤트 목록" loading="lazy" decoding="async" /></a><figcaption>Wazuh · 24시간 이벤트 384건</figcaption></figure>
+              <figure><a href="assets/works/hsl-topology.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-topology.webp" width="1173" height="698" alt="GNS3 구성도: ASAv를 가운데 두고 Inside(pfSense·Earth), DMZ(DNS·OSSEC·Zabbix·Web-DB·Wazuh·PMM), Outside(NIDS와 VLAN 10·20·30)로 나눈 망" loading="lazy" decoding="async" /></a><figcaption>망 구성: VLAN 3개와 ASAv로 나눈 Inside·DMZ·Outside</figcaption></figure>
+              <figure><a href="assets/works/hsl-snort-alerts.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-snort-alerts.webp" width="661" height="521" alt="Snort 3 콘솔: 직접 작성한 ICMP Echo Request, HTTP Web Access, TCP SYN Scan 룰의 경보가 출력된 화면" loading="lazy" decoding="async" /></a><figcaption>Snort 3: 직접 쓴 룰 3개의 경보</figcaption></figure>
+              <figure><a href="assets/works/hsl-wazuh-384.webp" target="_blank" rel="noopener"><img src="assets/works/hsl-wazuh-384.webp" width="1400" height="617" alt="Wazuh Threat Hunting 화면: 최근 24시간 384 hits, 에이전트별 PAM 로그인·rootcheck 이벤트 목록" loading="lazy" decoding="async" /></a><figcaption>Wazuh: 24시간 이벤트 384건</figcaption></figure>
             </div>
             <div class="work-problem">
-              <p class="problem-title">문제 해결 · VM을 나눠 Wazuh Agent 4/4 Active 유지</p>
+              <p class="problem-title">문제 해결: VM을 나눠 Wazuh Agent 4/4 Active 유지</p>
               <dl>
                 <div><dt>문제</dt><dd>Wazuh와 OSSEC이 같은 설치 경로(/var/ossec)를 써서 설치가 서로 충돌했습니다.</dd></div>
                 <div><dt>한 일</dt><dd>OSSEC Server는 별도 VM에, Wazuh Agent는 다른 서버 4대에 두어 역할을 나눴습니다.</dd></div>
@@ -331,13 +333,13 @@
               </dl>
             </div>
             <p class="overview-label">개요</p>
-            <p>GNS3에서 외부망을 /26 단위 VLAN 3개로 나누고 Cisco ASAv로 Inside·DMZ·Outside를 분리했습니다. Snort 3 룰 3개를 직접 작성해 Kali의 ping·nmap·웹 접속에 모두 경보가 떴고, Wazuh Agent 4대를 Active로 연결해 24시간 이벤트 384건을 조회했습니다. rsyslog 기동 실패, OpenVPN 인증서 오류, Wazuh·OSSEC 설치 경로 충돌은 원인을 좁혀 해결했습니다. Snort는 passive IDS로 동작해 차단(IPS)은 다음 과제로 남겼습니다.</p>
+            <p>GNS3에서 외부망을 /26 단위 VLAN 3개로 나누고 Cisco ASAv로 Inside·DMZ·Outside를 분리했습니다. Snort 3 룰 3개를 직접 작성해 Kali의 ping·nmap·웹 접속에 모두 경보가 떴고, Wazuh Agent 4대를 Active로 연결해 24시간 이벤트 384건을 조회했습니다. Snort는 passive IDS로 동작해 차단(IPS)은 다음 과제로 남겼습니다.</p>
             <dl class="work-meta">
               <div><dt>구성</dt><dd><span>GNS3</span><span>VLAN</span><span>Cisco ASAv</span><span>Snort 3</span><span>Wazuh</span><span>OSSEC</span><span>OpenVPN</span></dd></div>
               <div><dt>범위</dt><dd><span>혼자 구축</span><span>결과보고서</span></dd></div>
             </dl>
             <details class="story-more work-fold">
-              <summary>트러블슈팅 · 나머지 2건 · 펼쳐 보기</summary>
+              <summary>트러블슈팅 나머지 2건</summary>
               <div class="work-trouble">
               <ol>
                 <li><h4>rsyslog가 기동되지 않아 로그를 DB에 모을 수 없음</h4><dl><div><dt>원인</dt><dd>수업 자료의 구형 지시자 방식 설정이 설치된 rsyslog 버전의 모듈 선언 방식과 맞지 않았습니다.</dd></div><div><dt>해결</dt><dd>설정 → 서비스 → DB 순서로 점검해 원인을 찾았고, 설정을 모듈 선언 방식으로 다시 써서 기동했습니다. 이후 LogAnalyzer에서 DNS 서버 로그를 확인했습니다.</dd></div></dl></li>
@@ -359,13 +361,13 @@
 
           <div class="section-copy">
             <h2>네트워크·보안 실습</h2>
-            <p>SKT ALEPH 과정에서 다룬 실습 과제 일곱 개 중 결과보고서까지 쓴 종합 실습을 먼저 놓고, 나머지 여섯 개의 구성도는 접어 두었습니다. 구성도는 과제 안내도에서 옮겨 다시 그렸고, 제가 맡은 일과 결과는 기록이 남아 있는 실습에만 적었습니다. 과정 보안 실전 과제인 「헤임달」도 접은 목록에 있습니다.</p>
+            <p>SKT ALEPH 과정의 실습 과제 일곱 개입니다. 구성도는 과제 안내도를 옮겨 다시 그렸고, 제가 맡은 일과 결과는 기록이 남은 실습에만 적었습니다.</p>
           </div>
         </div>
 
         <div class="lab-grid">
           <article class="lab lab-feature">
-            <a class="lab-figure" href="assets/labs/security-labs.svg" target="_blank" rel="noopener" aria-label="Security Labs 구성도 크게 보기"><img src="assets/labs/security-labs.svg" alt="내부망(ASAv 방화벽, pfSense VPN, DNS, OSSEC, Zabbix, Wazuh, PMM, Web-DB, CTF, OWASP)과 외부망(VLAN 10·20·30 공격자 PC)이 NIDS·NIPS를 사이에 두고 연결된 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/security-labs.svg" target="_blank" rel="noopener" aria-label="Security Labs 구성도 크게 보기"><img src="assets/labs/security-labs.svg" width="1200" height="790" alt="내부망(ASAv 방화벽, pfSense VPN, DNS, OSSEC, Zabbix, Wazuh, PMM, Web-DB, CTF, OWASP)과 외부망(VLAN 10·20·30 공격자 PC)이 NIDS·NIPS를 사이에 두고 연결된 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">종합 실습 · GNS3 · 가상머신</p>
               <h3>Security Labs</h3>
@@ -377,10 +379,10 @@
         </div>
 
         <details class="story-more lab-more">
-          <summary>그 밖의 실습 6개 · 보안 Agent 과제 1개 보기</summary>
+          <summary>그 밖의 실습 6개 보기</summary>
           <div class="lab-grid">
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/network-basic.svg" target="_blank" rel="noopener" aria-label="네트워크 보안 기초 통합 Lab 구성도 크게 보기"><img src="assets/labs/network-basic.svg" alt="EIGRP AS 100 영역의 라우터 3대와 OSPF Area 0, 본사 VLAN 망, 지사 NAT 망이 시리얼로 연결되고 본사–지사 간 VPN이 표시된 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/network-basic.svg" target="_blank" rel="noopener" aria-label="네트워크 보안 기초 통합 Lab 구성도 크게 보기"><img src="assets/labs/network-basic.svg" width="1200" height="690" alt="EIGRP AS 100 영역의 라우터 3대와 OSPF Area 0, 본사 VLAN 망, 지사 NAT 망이 시리얼로 연결되고 본사–지사 간 VPN이 표시된 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">네트워크</p>
               <h3>네트워크 보안 기초 통합 Lab</h3>
@@ -389,7 +391,7 @@
             </div>
           </article>
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/server.svg" target="_blank" rel="noopener" aria-label="Server Lab 구성도 크게 보기"><img src="assets/labs/server.svg" alt="Windows 11 호스트와 Rocky Linux의 DNS, Web/DB, NFS, FTP 서버가 Samba·HTTPS·NFS·로그 전송으로 연결된 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/server.svg" target="_blank" rel="noopener" aria-label="Server Lab 구성도 크게 보기"><img src="assets/labs/server.svg" width="1200" height="620" alt="Windows 11 호스트와 Rocky Linux의 DNS, Web/DB, NFS, FTP 서버가 Samba·HTTPS·NFS·로그 전송으로 연결된 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">개인</p>
               <h3>Server Lab</h3>
@@ -398,7 +400,7 @@
             </div>
           </article>
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/db.svg" target="_blank" rel="noopener" aria-label="DB 서버 Lab 구성도 크게 보기"><img src="assets/labs/db.svg" alt="PMM 서버가 DB 서버와 웹 서버를 모니터링하고, 팀 웹사이트와 팀 DB가 따로 표시된 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/db.svg" target="_blank" rel="noopener" aria-label="DB 서버 Lab 구성도 크게 보기"><img src="assets/labs/db.svg" width="1200" height="560" alt="PMM 서버가 DB 서버와 웹 서버를 모니터링하고, 팀 웹사이트와 팀 DB가 따로 표시된 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">개인 + 2인 팀</p>
               <h3>DB 서버 Lab</h3>
@@ -407,7 +409,7 @@
             </div>
           </article>
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/system-security.svg" target="_blank" rel="noopener" aria-label="System Security Lab 구성도 크게 보기"><img src="assets/labs/system-security.svg" alt="Kali 공격자가 취약한 웹서버, CTF, Rocky Linux를 공격하고 Suricata·Snort가 탐지하며, 팀의 Ubuntu 관제 시스템과 점검 스크립트가 Rocky를 점검하는 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/system-security.svg" target="_blank" rel="noopener" aria-label="System Security Lab 구성도 크게 보기"><img src="assets/labs/system-security.svg" width="1200" height="640" alt="Kali 공격자가 취약한 웹서버, CTF, Rocky Linux를 공격하고 Suricata·Snort가 탐지하며, 팀의 Ubuntu 관제 시스템과 점검 스크립트가 Rocky를 점검하는 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">개인 + 팀</p>
               <h3>System Security Lab</h3>
@@ -417,7 +419,7 @@
             </div>
           </article>
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/security-solution.svg" target="_blank" rel="noopener" aria-label="보안 솔루션 Lab 구성도 크게 보기"><img src="assets/labs/security-solution.svg" alt="ASAv 방화벽을 가운데 두고 inside 라우터 2대와 웹 서버, DMZ 스위치, outside 라우터 2대와 pfSense·Zabbix 서버가 연결된 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/security-solution.svg" target="_blank" rel="noopener" aria-label="보안 솔루션 Lab 구성도 크게 보기"><img src="assets/labs/security-solution.svg" width="1200" height="700" alt="ASAv 방화벽을 가운데 두고 inside 라우터 2대와 웹 서버, DMZ 스위치, outside 라우터 2대와 pfSense·Zabbix 서버가 연결된 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">개인 + 팀</p>
               <h3>보안 솔루션 Lab</h3>
@@ -426,24 +428,13 @@
             </div>
           </article>
           <article class="lab">
-            <a class="lab-figure" href="assets/labs/security-solution-plus.svg" target="_blank" rel="noopener" aria-label="보안 솔루션 확장 Lab 구성도 크게 보기"><img src="assets/labs/security-solution-plus.svg" alt="개인 PC가 OSSEC·Zabbix에 연결되고, 팀 영역에서 Kali의 공격을 웹 서버로 보내 Suricata·Snort가 탐지하고 Wazuh가 로그를 모으는 구성도" loading="lazy" decoding="async" /></a>
+            <a class="lab-figure" href="assets/labs/security-solution-plus.svg" target="_blank" rel="noopener" aria-label="보안 솔루션 확장 Lab 구성도 크게 보기"><img src="assets/labs/security-solution-plus.svg" width="1200" height="640" alt="개인 PC가 OSSEC·Zabbix에 연결되고, 팀 영역에서 Kali의 공격을 웹 서버로 보내 Suricata·Snort가 탐지하고 Wazuh가 로그를 모으는 구성도" loading="lazy" decoding="async" /></a>
             <div class="lab-body">
               <p class="lab-tag">개인 + 팀</p>
               <h3>보안 솔루션 확장 Lab</h3>
               <p>OSSEC·Zabbix 에이전트로 PC를 관제하고, 팀은 Snort·Suricata 룰과 pfSense 방화벽 룰, Wazuh SIEM으로 공격 트래픽을 탐지·기록합니다.</p>
               <ul class="lab-chips"><li>OSSEC</li><li>Zabbix</li><li>Snort</li><li>Suricata</li><li>pfSense</li><li>Wazuh</li><li>Wireshark</li></ul>
               <dl class="lab-did"><div><dt>내가 한 일</dt><dd>Windows·Linux 호스트와 서버 자신을 감시하던 제 Zabbix 서버를 팀원이 구축한 Wazuh 서버에 클라이언트로 등록해, 로그가 웹 화면에 보이도록 연동했습니다. 명령을 몰라 막힌 팀원에게는 상황별 명령 정리 자료를 공유했습니다.</dd></div><div><dt>막힌 점</dt><dd>9월 11일 결과가 어떻게 나와야 하는지 모른 채 진행해 시간을 많이 썼습니다. 어디까지 했고 무엇을 모르는지 그대로 말해 도움을 청했고, 9월 29일 동료와 함께 Wazuh 오류의 해결 방법을 찾았습니다.</dd></div><div><dt>결과</dt><dd>네 명의 환경 로그를 Wazuh 웹 화면 한곳에 모으고 결과보고서까지 작성했습니다.</dd></div></dl>
-            </div>
-          </article>
-          <article class="lab">
-            <a class="lab-figure lab-shot" href="defense/img/real-pc-trend.png" target="_blank" rel="noopener" aria-label="보안 Agent 헤임달 실측 화면 크게 보기"><img src="defense/img/real-pc-trend.png" width="772" height="615" alt="내 PC 실측 6/6과 직전 측정 대비 화면: 값마다 잰 시각과 단위 표시" loading="lazy" decoding="async" /></a>
-            <div class="lab-body">
-              <p class="lab-tag">과정 보안 실전 과제 · AI와 함께</p>
-              <h3>제로 트러스트 보안 Agent 「헤임달」</h3>
-              <p>업무 앱 접근 판정, XDR 경보, 설치 패키지 취약점 조회, 내 PC 실측 화면을 만든 과제입니다. 기본 12단계와 코드 검토 10단계를 과정 판정 기준으로 모두 통과했습니다(22/22).</p>
-              <ul class="lab-chips"><li>JavaScript</li><li>접근 판정</li><li>XDR 경보</li><li>내 PC 실측 6/6</li></ul>
-              <dl class="lab-did"><div><dt>역할</dt><dd>코드와 문서는 과정 제공 AI(Claude Code)가 작성했고, 설계 선택·승인·실제 PC 검증·제출은 제가 맡았습니다.</dd></div><div><dt>한계</dt><dd>실제 접근 제어 서버(SDP)에는 연결하지 못해 기록·판정 화면은 예제 데이터로 확인했습니다.</dd></div></dl>
-              <p class="links"><a href="defense/">과제 상세 페이지</a> · <a href="https://github.com/vinn81/zero-trust-security-agent">GitHub 저장소</a></p>
             </div>
           </article>
           </div>
@@ -531,9 +522,10 @@
           <h3>제로 트러스트 보안 Agent 「헤임달」</h3>
           <p>
             제로 트러스트 보안 Agent를 AI와 함께 만들어 기본 12단계와 코드 검토 10단계, 총 22단계를 모두 통과했습니다.
-            상세 페이지에 내 PC 실측 화면, 예제 화면, 단계별 판정 기록과 한계가 있습니다.
+            코드와 문서는 과정 제공 AI(Claude Code)가 작성했고, 설계 선택·승인·실제 PC 검증·제출은 제가 맡았습니다.
+            실제 접근 제어 서버(SDP)에는 연결하지 못해 기록·판정 화면은 예제 데이터로 확인했습니다.
           </p>
-          <p class="links"><a href="defense/">과제 상세 페이지 열기</a> · 실제 화면과 예제 화면을 구분해 표시</p>
+          <p class="links"><a href="defense/">과제 상세 페이지 열기</a> · <a href="https://github.com/vinn81/zero-trust-security-agent" target="_blank" rel="noopener">GitHub 저장소</a></p>
         </article>
 
         <article class="aleph-note-card aleph-defense-card">
