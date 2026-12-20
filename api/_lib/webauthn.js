@@ -31,7 +31,7 @@ async function credentialById(credentialId) {
 async function issueChallenge(purpose, userId) {
   const id = challengeId();
   const challenge = randomChallenge();
-  await query`UPDATE challenges SET used = TRUE WHERE used = TRUE OR expires_at < NOW()`;
+  await query`DELETE FROM challenges WHERE used = TRUE OR expires_at < NOW()`;
   await query`INSERT INTO challenges (id, challenge, purpose, user_id, expires_at) VALUES (${id}, ${challenge}, ${purpose}, ${userId}, NOW() + INTERVAL '5 minutes')`;
   logChallenge(purpose, challenge);
   return { id, challenge };
@@ -51,6 +51,13 @@ function requestTestUser(req) {
       (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production")) return null;
   const value = req.headers["x-test-user"];
   return value === "owner-test" || value === "other-test" ? value : null;
+}
+
+// 첫 패스키 등록은 INITIAL_SETUP이 정확히 "true"이고 등록된 패스키가 없을 때만 연다.
+async function initialSetupAvailable() {
+  if (process.env.INITIAL_SETUP !== "true") return false;
+  const rows = await query`SELECT COUNT(*)::int AS count FROM credentials`;
+  return Number(rows[0]?.count || 0) === 0;
 }
 
 async function registrationOptions(userId, existingCredentials) {
@@ -124,6 +131,7 @@ module.exports = {
   credentialById,
   credentialsByUser,
   consumeChallenge,
+  initialSetupAvailable,
   requestTestUser,
   registrationOptions,
   userById,

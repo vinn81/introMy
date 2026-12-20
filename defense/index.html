@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" />
-  <link rel="stylesheet" href="defense.css" />
+  <link rel="stylesheet" href="/defense/defense.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -28,7 +28,7 @@
         <p class="eyebrow">SKT ALEPH 보안 실전 과제 · 단계별 코드 검토와 추가 개선</p>
         <h1>보안 Agent 「헤임달」</h1>
         <p class="lead">
-          제로 트러스트 보안 Agent를 직접 설계하고 구현했습니다. 사용자·기기·세션 확인, 업무 앱 접근 판정,
+          제로 트러스트 보안 Agent의 설계를 선택하고, 과정 제공 AI(Claude Code)와 함께 구현했습니다. 사용자·기기·세션 확인, 업무 앱 접근 판정,
           보안 기록·XDR 경보, AI 연결 상태, 조치 상태, 설치 패키지 취약점 조회 화면을 만들어
           과정의 자동 코드 검토 환경에서 단계별 검토 10건(13~22단계)을 모두 통과했고, 앞선 기본 12단계(1~12단계)까지 합쳐 전체 22단계를 과정 판정 기준으로 통과했습니다.
           이어진 추가 개선 기간(검토 없이 7일)에는 내 PC를 실제로 읽어 직전 측정과 비교하는 기능을 더하고,
@@ -53,7 +53,7 @@
         <h2 id="scope-title">무엇을 만들었고, 무엇이 필요한가</h2>
         <div class="two">
           <article class="card">
-            <h3>내가 만든 부분</h3>
+            <h3>과제에서 추가한 부분</h3>
             <ul>
               <li>학생 화면 코드 <code>student/extension.mjs</code>: 화면 함수 8개(13~20단계)</li>
               <li>상태 요약 카드와 이번 실행 추이, 기록·패키지 요약 카드</li>
@@ -123,31 +123,31 @@
         <h2 id="screens-title">화면</h2>
         <div class="gallery">
           <figure>
-            <a href="img/demo-home.png"><img src="img/demo-home.png" alt="헤임달 보호 현황 첫 화면: 핵심 기능 3가지 안내와 로그인 사용자·기기·세션 표시" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/demo-home.png"><img src="/defense/img/demo-home.png" alt="헤임달 보호 현황 첫 화면: 핵심 기능 3가지 안내와 로그인 사용자·기기·세션 표시" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge demo">예제 화면</span> 첫 화면: 핵심 기능 3가지와 로그인·기기·세션. 기기 보안 상태가 확인 불가면 정상으로 간주하지 않습니다.</figcaption>
           </figure>
           <figure>
-            <a href="img/demo-decision.png"><img src="img/demo-decision.png" alt="업무 앱 접근 판정 화면: 개발 저장소 접근 거부와 판정 이유·판정 시각" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/demo-decision.png"><img src="/defense/img/demo-decision.png" alt="업무 앱 접근 판정 화면: 개발 저장소 접근 거부와 판정 이유·판정 시각" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge demo">예제 화면</span> 업무 앱 접근 판정: 기기 상태 확인 전에는 접근 거부(deny)와 이유·시각을 표시합니다.</figcaption>
           </figure>
           <figure>
-            <a href="img/demo-records.png"><img src="img/demo-records.png" alt="보안 기록 화면: 기록 요약 카드, 필터, 사건 event-01의 근거·규칙·접속·세션·기기 상태" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/demo-records.png"><img src="/defense/img/demo-records.png" alt="보안 기록 화면: 기록 요약 카드, 필터, 사건 event-01의 근거·규칙·접속·세션·기기 상태" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge demo">예제 화면</span> 보안 기록·XDR 경보: 요약 카드, 필터, 사건 상세의 근거·규칙·세 가지 상태.</figcaption>
           </figure>
           <figure>
-            <a href="img/demo-status.png"><img src="img/demo-status.png" alt="상태 요약 카드 네 개(SDP 서버 연결·기기·세션·알림)와 이번 실행 추이 표" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/demo-status.png"><img src="/defense/img/demo-status.png" alt="상태 요약 카드 네 개(SDP 서버 연결·기기·세션·알림)와 이번 실행 추이 표" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge demo">예제 화면</span> 상태 요약: SDP 서버 연결·기기·세션·알림 카드와 이번 실행 추이.</figcaption>
           </figure>
           <figure class="wide">
-            <a href="img/real-pc-trend.png"><img src="img/real-pc-trend.png" alt="내 PC 측정 추이 비교: CPU·메모리·디스크·네트워크·방화벽·Windows 기록 카드 6개와 두 번 측정한 추이 표" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/real-pc-trend.png"><img src="/defense/img/real-pc-trend.png" alt="내 PC 측정 추이 비교: CPU·메모리·디스크·네트워크·방화벽·Windows 기록 카드 6개와 두 번 측정한 추이 표" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge real">실제 화면</span> 내 PC 실측 6/6과 직전 측정 대비(2026-10-29 14:20). 값마다 잰 시각·단위를 붙이고, PC 조회 결과를 SDP 서버 연결과 분리해 표시합니다.</figcaption>
           </figure>
           <figure>
-            <a href="img/real-ai-verified.png"><img src="img/real-ai-verified.png" alt="AI 연결 점검 결과: 앱 권한 확인 후 점검(verified), 응답 모델 수 1개, 점검 시각" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/real-ai-verified.png"><img src="/defense/img/real-ai-verified.png" alt="AI 연결 점검 결과: 앱 권한 확인 후 점검(verified), 응답 모델 수 1개, 점검 시각" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge real">실제 화면</span> AI 연결 점검(verified, 모델 1개). 연결 점검과 사건 설명을 구분해 「사건 설명은 아직 실행하지 않았습니다」로 안내합니다.</figcaption>
           </figure>
           <figure>
-            <a href="img/real-failure.png"><img src="img/real-failure.png" alt="조회하지 못한 항목 상자: 조회 실패 이유와 다음에 할 일 안내" loading="lazy" decoding="async" /></a>
+            <a href="/defense/img/real-failure.png"><img src="/defense/img/real-failure.png" alt="조회하지 못한 항목 상자: 조회 실패 이유와 다음에 할 일 안내" loading="lazy" decoding="async" /></a>
             <figcaption><span class="badge real">실제 화면</span> 앱 서버가 꺼지면 이전 값을 현재 값처럼 보이지 않고, 실패 항목·이유·다음 할 일을 알립니다.</figcaption>
           </figure>
         </div>
@@ -177,17 +177,18 @@
       <div class="wrap">
         <h2 id="stages-title">단계별 코드 검토 기록</h2>
         <p class="note">과정의 자동 코드 검토 환경이 제출 커밋의 코드를 읽어 판정한 기록입니다. 코드를 실행하거나 회사 서버에 연결해 확인한 것은 아닙니다. 항목을 펼치면 포털의 판정 화면을 볼 수 있습니다.</p>
+        <p class="note">21·22단계 화면에는 <code>xdr/brute-force/decide.mjs</code>에 비밀정보로 보이는 값이 있다는 자동 안내가 있습니다. 2026-12-20에 이 파일의 현재본과 커밋 기록을 확인했고, 코드에 적힌 실제 키는 없었습니다. API 키는 환경 변수에서 읽습니다.</p>
         <div class="stages">
-          <details><summary><span class="no">13</span><span class="t">세 메뉴와 로그인·기기 상태</span><span class="r">통과 · 10-19 · <code>394a0e5</code></span></summary><a href="img/stage-13.png"><img src="img/stage-13.png" alt="13단계 판정 화면: 통과, 확인 항목 5개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">14</span><span class="t">업무 앱과 접속 판정·상태</span><span class="r">통과 · 10-19 · <code>2667109</code></span></summary><a href="img/stage-14.png"><img src="img/stage-14.png" alt="14단계 판정 화면: 통과, 확인 항목 5개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">15</span><span class="t">접속 기록과 기존 XDR 사건</span><span class="r">통과 · 10-19 · <code>a1a25cb</code></span></summary><a href="img/stage-15.png"><img src="img/stage-15.png" alt="15단계 판정 화면: 통과, 확인 항목 7개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">16</span><span class="t">알림·기기·세션·오류·빈 화면</span><span class="r">통과 · 10-19 · <code>738cf16</code></span></summary><a href="img/stage-16.png"><img src="img/stage-16.png" alt="16단계 판정 화면: 통과, 확인 항목 7개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">17</span><span class="t">과정 제공 AI 게이트웨이 연결</span><span class="r">통과 · 10-19 · <code>78bf089</code></span></summary><a href="img/stage-17.png"><img src="img/stage-17.png" alt="17단계 판정 화면(2026-10-19 판정 당시)" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">18</span><span class="t">근거가 있는 AI 사건 설명</span><span class="r">통과 · 10-27 · <code>702adbe</code></span></summary><a href="img/stage-18.png"><img src="img/stage-18.png" alt="18단계 판정 화면: 통과, 확인 항목 8개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">19</span><span class="t">AI 조치 제안과 기존 서버 처리 결과</span><span class="r">통과 · 10-27 · <code>753f5e3</code></span></summary><a href="img/stage-19.png"><img src="img/stage-19.png" alt="19단계 판정 화면: 통과, 확인 항목 8개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">20</span><span class="t">사용 라이브러리와 취약점 정보 대조</span><span class="r">통과 · 10-27 · <code>9b134a1</code></span></summary><a href="img/stage-20.png"><img src="img/stage-20.png" alt="20단계 판정 화면: 통과, 확인 항목 10개 모두 통과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">21</span><span class="t">다른 사람이 이해할 수 있는 문서</span><span class="r">통과(원문 검토) · 10-27 · <code>0a25836</code></span></summary><a href="img/stage-21.png"><img src="img/stage-21.png" alt="21단계 판정 화면: 통과, 원문 검토 결과" loading="lazy" decoding="async" /></a></details>
-          <details><summary><span class="no">22</span><span class="t">재현 가능한 최종 인수인계</span><span class="r">통과(원문 검토) · 10-27 · <code>cc373c1</code></span></summary><a href="img/stage-22.png"><img src="img/stage-22.png" alt="22단계 판정 화면: 통과, 원문 검토 결과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">13</span><span class="t">세 메뉴와 로그인·기기 상태</span><span class="r">통과 · 10-19 · <code>394a0e5</code></span></summary><a href="/defense/img/stage-13.png"><img src="/defense/img/stage-13.png" alt="13단계 판정 화면: 통과, 확인 항목 5개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">14</span><span class="t">업무 앱과 접속 판정·상태</span><span class="r">통과 · 10-19 · <code>2667109</code></span></summary><a href="/defense/img/stage-14.png"><img src="/defense/img/stage-14.png" alt="14단계 판정 화면: 통과, 확인 항목 5개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">15</span><span class="t">접속 기록과 기존 XDR 사건</span><span class="r">통과 · 10-19 · <code>a1a25cb</code></span></summary><a href="/defense/img/stage-15.png"><img src="/defense/img/stage-15.png" alt="15단계 판정 화면: 통과, 확인 항목 7개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">16</span><span class="t">알림·기기·세션·오류·빈 화면</span><span class="r">통과 · 10-19 · <code>738cf16</code></span></summary><a href="/defense/img/stage-16.png"><img src="/defense/img/stage-16.png" alt="16단계 판정 화면: 통과, 확인 항목 7개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">17</span><span class="t">과정 제공 AI 게이트웨이 연결</span><span class="r">통과 · 10-19 · <code>78bf089</code></span></summary><a href="/defense/img/stage-17.png"><img src="/defense/img/stage-17.png" alt="17단계 판정 화면(2026-10-19 판정 당시)" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">18</span><span class="t">근거가 있는 AI 사건 설명</span><span class="r">통과 · 10-27 · <code>702adbe</code></span></summary><a href="/defense/img/stage-18.png"><img src="/defense/img/stage-18.png" alt="18단계 판정 화면: 통과, 확인 항목 8개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">19</span><span class="t">AI 조치 제안과 기존 서버 처리 결과</span><span class="r">통과 · 10-27 · <code>753f5e3</code></span></summary><a href="/defense/img/stage-19.png"><img src="/defense/img/stage-19.png" alt="19단계 판정 화면: 통과, 확인 항목 8개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">20</span><span class="t">사용 라이브러리와 취약점 정보 대조</span><span class="r">통과 · 10-27 · <code>9b134a1</code></span></summary><a href="/defense/img/stage-20.png"><img src="/defense/img/stage-20.png" alt="20단계 판정 화면: 통과, 확인 항목 10개 모두 통과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">21</span><span class="t">다른 사람이 이해할 수 있는 문서</span><span class="r">통과(원문 검토) · 10-27 · <code>0a25836</code></span></summary><a href="/defense/img/stage-21.png"><img src="/defense/img/stage-21.png" alt="21단계 판정 화면: 통과, 원문 검토 결과" loading="lazy" decoding="async" /></a></details>
+          <details><summary><span class="no">22</span><span class="t">재현 가능한 최종 인수인계</span><span class="r">통과(원문 검토) · 10-27 · <code>cc373c1</code></span></summary><a href="/defense/img/stage-22.png"><img src="/defense/img/stage-22.png" alt="22단계 판정 화면: 통과, 원문 검토 결과" loading="lazy" decoding="async" /></a></details>
         </div>
       </div>
     </section>

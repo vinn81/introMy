@@ -11,7 +11,7 @@ cp "$root"/app/{index.html,app.css,app.js,data.js,detect.js,README.md,RULES.md} 
 cp "$root"/app/detect/*.js "$dest/detect/"
 cp "$root/works/paper.pdf" "$dest/paper.pdf"
 # 같은 내용이면 같은 ZIP이 나오게 날짜를 고정한다
-find "$dest" -exec touch -d "2026-10-20 12:00" {} +
+find "$dest" -exec touch -d "2026-10-20T12:00:00" {} +
 rm -f "$root/p2-check.zip"
 (cd "$work" && zip -q -X -r "$root/p2-check.zip" p2-check)
 echo "p2-check.zip: $(unzip -l "$root/p2-check.zip" | tail -1)"

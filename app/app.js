@@ -487,7 +487,7 @@
     lines.push("판정 근거:");
     [].forEach.call(document.querySelectorAll("#why li"), function (li) { lines.push("- " + li.textContent); });
     if (!$("compare-body").hidden && !$("compare-body").classList.contains("stale")) {
-      lines.push("다른 언어 답과 비교: " + $("pair-verdict").firstChild.textContent + " (1단계 답: " + $("meta-a").textContent + " / 다른 언어 답: " + $("meta-b").textContent + ")");
+      lines.push("다른 언어 답과 비교: " + $("pair-verdict").querySelector(".pair-head").textContent + " (1단계 답: " + $("meta-a").textContent + " / 다른 언어 답: " + $("meta-b").textContent + ")");
     }
     lines.push("점검 도구: https://intro-my-nine.vercel.app/app/ (P2-Bench 기준 정답·해설과 논문의 100점 루브릭으로 점검)");
     return lines.join("\n");
@@ -919,7 +919,7 @@
       level === "medium" ? "언어가 다른 두 답의 방향 낱말 수로 판단했습니다(이런 바뀜은 일부만 잡습니다)" :
       c.direction && c.direction.length ? "같은 자리의 낱말이 반대말로 바뀐 것을 찾았습니다" : "최종 답의 값·식·판정어로 판단했습니다";
     var confHtml = '<p class="conf-line conf-' + level + '"><span class="conf-level">' + CONF_LABEL[level] + "</span> " + escapeHtml(confWhy) + "</p>";
-    $("pair-verdict").innerHTML = confHtml + escapeHtml(head) + "<p>" + escapeHtml(body) + "</p>" + extra + whyHtml;
+    $("pair-verdict").innerHTML = confHtml + '<span class="pair-head">' + escapeHtml(head) + "</span>" + "<p>" + escapeHtml(body) + "</p>" + extra + whyHtml;
   }
 
   // ---------- 연결 ----------

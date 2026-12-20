@@ -31,6 +31,11 @@ Browser
 ├─ index.html
 ├─ style.css
 ├─ script.js
+├─ brand.js            # 화면 효과
+├─ private.html        # 패스키 로그인 공간
+├─ app/                # 답 흔들림 점검기
+├─ defense/            # 보안 Agent 상세 페이지
+├─ works/              # 결과보고서·논문
 ├─ assets/
 ├─ api/
 │  ├─ _lib/
@@ -42,7 +47,11 @@ Browser
 │  └─ private.js
 ├─ db/
 │  └─ schema.sql
+├─ renew/              # 기록 갱신 장치(배포 제외)
+├─ scripts/            # 산출물 생성(배포 제외)
+├─ tests/              # app/ 판정 규칙 테스트(배포 제외)
 ├─ .env.example
+├─ .vercelignore
 ├─ vercel.json
 └─ package.json
 ```
@@ -97,7 +106,7 @@ Vercel Functions
 - `EXPECTED_ORIGIN`: WebAuthn 검증에 사용할 origin
 - `ALLOWED_ORIGINS`: 허용 origin 목록
 - `SESSION_SECRET`: 세션 서명용 secret
-- `INITIAL_SETUP`: 초기 Passkey 등록 허용 여부
+- `INITIAL_SETUP`: 초기 Passkey 등록 허용 여부. 정확히 `true`일 때만 열림
 - `TEST_MODE`: 필요한 경우 사용하는 테스트/개발 모드 플래그
 
 실제 secret 값은 저장소에 커밋하지 않고 Vercel Environment Variables에서 관리합니다.
@@ -166,7 +175,7 @@ Credential stored in Neon PostgreSQL
 
 페이지 **새로고침 또는 재접속 시 기존 로그인 상태를 강제로 해제하는 동작은 의도된 정책**입니다.
 
-현재 `script.js`의 페이지 로드 시 로그아웃 처리를 그대로 유지합니다.
+`private.html`을 열 때 `script.js`가 로그아웃을 처리합니다.
 
 따라서 서버 측 세션 쿠키에 유효 시간이 남아 있더라도 페이지를 새로고침하거나 다시 접속한 경우 다시 Passkey 인증이 필요합니다.
 

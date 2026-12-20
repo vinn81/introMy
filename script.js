@@ -12,18 +12,6 @@ function bufferToBase64url(value) {
   return window.btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
-function initStrengthToggles() {
-  document.querySelectorAll(".strength-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const detail = document.getElementById(button.getAttribute("aria-controls"));
-      const isExpanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!isExpanded));
-      detail.hidden = isExpanded;
-      button.textContent = isExpanded ? "자세히 보기" : "접기";
-    });
-  });
-}
-
 function initNavigationObserver() {
   // 같은 페이지 절(#…)로 가는 링크만 현재 위치 표시에 씁니다. 다른 페이지(defense/ 등) 링크는 제외합니다.
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
@@ -38,7 +26,7 @@ function initNavigationObserver() {
       if (isCurrent) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-  }, { rootMargin: "-20% 0px -55%", threshold: [0.05, 0.2, 0.5] });
+  }, { rootMargin: "-30% 0px -69%", threshold: 0 });
   sections.forEach((section) => observer.observe(section));
 }
 
@@ -318,7 +306,6 @@ function initPrivateArea() {
   resetSessionOnPageLoad();
 }
 
-initStrengthToggles();
 initNavigationObserver();
 initMobileNavigation();
 initPrivateArea();

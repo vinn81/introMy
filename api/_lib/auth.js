@@ -43,8 +43,9 @@ function readSession(req) {
   if (!value) return null;
   const [payload, signature] = value.split(".");
   if (!payload || !signature) return null;
-  const expected = sign(payload);
-  if (signature.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
+  const actual = Buffer.from(signature);
+  const expected = Buffer.from(sign(payload));
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return null;
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
     return data.exp > Math.floor(Date.now() / 1000) ? data : null;
