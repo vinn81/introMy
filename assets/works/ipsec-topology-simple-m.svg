@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 576" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" text-anchor="middle">
+  <rect width="340" height="576" fill="#fff"/>
+  <rect x="14" y="16" width="276" height="64" rx="9" fill="#fff" stroke="#5b85c0" stroke-width="2"/><text x="152" y="41" font-size="15" font-weight="700" fill="#111">본사 PC</text>
+  <text x="152" y="63" font-size="14" fill="#333">10.10.10.10/24</text>
+  <path d="M152 80V108" stroke="#333" stroke-width="2"/>
+  <rect x="14" y="108" width="276" height="84" rx="9" fill="#fff" stroke="#5b85c0" stroke-width="2"/><text x="152" y="133" font-size="15" font-weight="700" fill="#111">본사 방화벽 · pfSense CE 2.9.2</text>
+  <text x="152" y="155" font-size="14" fill="#333">WAN 203.0.113.2/29</text>
+  <text x="152" y="175" font-size="14" fill="#333">LAN 10.10.10.1/24</text>
+  <path d="M152 192V220" stroke="#333" stroke-width="2"/>
+  <rect x="14" y="220" width="276" height="84" rx="9" fill="#f4f4f4" stroke="#777" stroke-width="2"/><text x="152" y="245" font-size="15" font-weight="700" fill="#111">인터넷 (모의) · 패킷 캡처 지점</text>
+  <text x="152" y="267" font-size="14" fill="#333">203.0.113.1/29 · 198.51.100.1/29</text>
+  <text x="152" y="287" font-size="14" fill="#333">10.x 경로 없음</text>
+  <path d="M152 304V332" stroke="#333" stroke-width="2"/>
+  <rect x="14" y="332" width="276" height="84" rx="9" fill="#fff" stroke="#62a457" stroke-width="2"/><text x="152" y="357" font-size="15" font-weight="700" fill="#111">지사 VPN 장비 · strongSwan 5.9.13</text>
+  <text x="152" y="379" font-size="14" fill="#333">198.51.100.2/29</text>
+  <text x="152" y="399" font-size="14" fill="#333">10.20.20.1/24</text>
+  <path d="M152 416V444" stroke="#333" stroke-width="2"/>
+  <rect x="14" y="444" width="276" height="64" rx="9" fill="#fff" stroke="#62a457" stroke-width="2"/><text x="152" y="469" font-size="15" font-weight="700" fill="#111">지사 PC</text>
+  <text x="152" y="491" font-size="14" fill="#333">10.20.20.10/24</text>
+  <path d="M300 150.0H320V374.0H300" fill="none" stroke="#b8433d" stroke-width="2.5" stroke-dasharray="8 6"/><path d="M302 144.0l-11 6 11 6zM302 368.0l-11 6 11 6z" fill="#b8433d"/>
+  <text x="170" y="538" font-size="14" font-weight="700" fill="#b8433d">빨간 점선: IPsec 터널 (IKEv2)</text><text x="170" y="560" font-size="14" fill="#b8433d">10.10.10.0/24 ↔ 10.20.20.0/24</text>
+</svg>

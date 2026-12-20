@@ -1124,3 +1124,9 @@ h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
 
 /* 비공개 페이지: 좁은 화면에서도 돌아가는 링크를 남긴다 */
 @media (max-width: 720px) { .topbar-end.topbar-back { display: block; } }
+
+/* 실습 목록 안의 실제 화면 캡처: 구성도용 색 반전을 쓰지 않는다 */
+.lab-figure.lab-shot img { filter: none; max-height: 260px; object-fit: cover; object-position: top left; }
+.lab-body > .links { margin: 14px 0 0; }
+/* 텍스트 로그 이미지: 자르지 않고 전체를 보여 준다 */
+.work-shots .shot-log img { height: auto; object-fit: contain; }
