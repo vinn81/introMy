@@ -310,6 +310,14 @@ a.topbar-end:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); 
 }
 .hero h1 em { color: var(--cyan); font-style: normal; }
 
+.hero-eyebrow {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 600;
+  word-break: keep-all;
+}
 .oneliner {
   margin: 0 0 16px;
   color: var(--text);
